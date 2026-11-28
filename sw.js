@@ -1,5 +1,5 @@
 // 오프라인용 캐시. 게임 파일을 고치면 VERSION 값을 올려야 아이폰에 새 버전이 반영돼요.
-const VERSION = "n5-v2";
+const VERSION = "n5-1.1";
 const CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
