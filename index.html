@@ -116,7 +116,7 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
 .note .na{color:var(--ok);font-weight:700}.note .ny{color:var(--red);font-size:14px}.note .nm{color:var(--mute);font-size:14px}
 .chk{display:flex;align-items:center;gap:8px;font:600 14px "Noto Sans KR";cursor:pointer;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);grid-row:1/span 3;grid-column:2}
 .chk input{width:20px;height:20px;accent-color:var(--ok)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:99px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:9}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:99px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:9}
 .toast button{font:700 14px "Noto Sans KR";min-height:36px;padding:0 14px;border-radius:99px;border:0;background:var(--red);color:#fff;cursor:pointer}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 @media(max-width:600px){.note{grid-template-columns:minmax(0,1fr)}.chk{grid-row:auto;grid-column:1;justify-self:start}}
@@ -151,12 +151,60 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
 .kj{cursor:pointer;text-decoration:underline dotted var(--red);text-decoration-thickness:.07em;text-underline-offset:.16em;border-radius:4px}
 .kj:hover,.kj:focus-visible{background:var(--pink);outline:none}
 .khint{font-size:13px;color:var(--mute);margin-top:8px}
-.pop{position:fixed;inset:0;background:rgba(20,14,10,.55);display:grid;place-items:center;padding:16px;z-index:20}
-.popin{width:min(100%,420px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:24px;overscroll-behavior:contain}
+.pop{position:fixed;inset:0;background:rgba(20,14,10,.55);display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));z-index:20}
+.popin{width:min(100%,420px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;border-radius:24px;overscroll-behavior:contain;background:var(--card)}
+.pop .dcard{border:0;border-radius:0}
 .pop .dcard{position:relative;top:auto;box-shadow:none}
-.kpclose{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Noto Sans KR";cursor:pointer;z-index:2}
+.popbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;background:var(--card);border-bottom:2px solid var(--line)}
+.popbar b{font-size:15px}
+.kpclose{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans KR";cursor:pointer}
 .kpclose:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .opt[aria-disabled=true]{cursor:default}
+.xmode .stat,.xmode .track{display:none}.xmode header{padding-bottom:14px}
+.xbar{position:sticky;top:env(safe-area-inset-top);z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0 12px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.xbar b{font-size:16px}.xbar .sec{color:var(--mute);font-size:14px}
+.timer{font:800 22px "Noto Sans KR";font-variant-numeric:tabular-nums;color:var(--ink)}.timer.low{color:var(--red)}
+.xpart{font-size:14px;color:var(--mute);margin:0 0 10px}.xpart b{color:var(--redd);margin-right:6px}
+.xpsg{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;font:500 18px/2 "Zen Maru Gothic","Noto Sans KR",sans-serif;white-space:pre-wrap;max-height:46vh;overflow:auto}
+.xq{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 18px 20px;box-shadow:0 8px 0 -4px var(--line)}
+.xq .no{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:10px;background:var(--ink);color:var(--bg);font:800 16px "Noto Sans KR";margin-right:10px;vertical-align:middle}
+.xstem{font:600 21px/2 "Zen Maru Gothic","Noto Sans KR",sans-serif;white-space:pre-wrap;display:inline}
+.ul{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.stb{color:var(--red);font-weight:900}
+.xopts{display:grid;gap:10px;margin-top:16px}
+.xo{font:600 18px/1.5 "Zen Maru Gothic","Noto Sans KR",sans-serif;text-align:left;min-height:52px;padding:10px 14px 10px 46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
+.xo i{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font:700 12px "Noto Sans KR";font-style:normal;color:var(--mute)}
+.xo[aria-pressed=true]{border-color:var(--ink);background:var(--card)}.xo[aria-pressed=true] i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.xo:focus-visible,.xn:focus-visible,.play:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.xo.ok{border-color:var(--ok);background:var(--okbg)}.xo.no{border-color:var(--red);background:var(--nobg)}
+.xnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:14px 0 0}
+.xn{all:unset;box-sizing:border-box;cursor:pointer;height:44px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font:700 14px "Noto Sans KR";background:var(--card)}
+.xn.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}.xn.cur{outline:3px solid var(--red);outline-offset:1px}
+.xn.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}.xn.bad{background:var(--nobg);border-color:var(--red);color:var(--ink)}
+.play{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:99px;border:0;background:var(--red);color:#fff;font:700 16px "Noto Sans KR";cursor:pointer;margin:6px 0 4px}
+.play:disabled{opacity:.45;cursor:default}
+.lstat{font-size:14px;color:var(--mute)}
+.sit{background:var(--pink);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;margin:10px 0 0}
+.xlist{display:grid;gap:12px;margin-top:14px}
+.xcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.xcard h3{margin:0 0 6px;font-size:19px}.xcard p{margin:4px 0;color:var(--mute);font-size:15px}
+.xcard .row{justify-content:flex-start;margin-top:12px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.score div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.score b{display:block;font:900 32px/1.1 "Zen Maru Gothic";color:var(--ink)}.score span{color:var(--mute);font-size:14px}
+.pass{font:900 clamp(30px,7vw,44px)/1.1 "Zen Maru Gothic";margin:6px 0}.pass.y{color:var(--ok)}.pass.n{color:var(--red)}
+.bars{display:grid;gap:6px;margin:10px 0}.bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.bars i{height:10px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}.bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ok);border-radius:99px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.rv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.rv.wrong{border-color:var(--red)}
+.rv .exp{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+.rv .exp b{color:var(--ok)}
+.scr{margin-top:10px;font:500 16px/1.9 "Zen Maru Gothic","Noto Sans KR",sans-serif}
+.scr div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px}.scr span{color:var(--mute);font-weight:700}
+details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:36px}
+.xnote{font-size:14px;color:var(--mute);margin:8px 0 0}
 .hidden{display:none!important}
 @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .card.anim{animation:pop .3s ease}
@@ -185,6 +233,8 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
     <div class="dhead"><button class="btn ghost" id="dback">← 노선 선택</button><input id="dq" type="search" placeholder="한자·뜻·읽기로 찾기 (예: 날, ひ, ニチ, 言)" aria-label="한자 검색"><select id="dsort" aria-label="정렬"><option value="0">학습 순서</option><option value="1">획수 순</option><option value="2">부수별</option></select><button class="fchip" id="dfav" aria-pressed="false">★ 즐겨찾기만</button></div>
     <div class="dwrap"><div><div class="dgrid" id="dgrid"></div><p class="dnote" id="dcount"></p></div><article class="dcard" id="dcard" aria-live="polite"></article></div>
   </section>
+  <section id="exams" class="hidden"></section>
+  <section id="examrun" class="hidden"></section>
   <section id="notes" class="hidden">
     <div class="nhead"><button class="btn ghost" id="nback">← 노선 선택</button><button class="btn" id="nquiz">오답으로 10문제 풀기</button></div>
     <div class="chips" id="nchips"></div>
@@ -195,7 +245,7 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
     <div class="chips" id="fchips"></div>
     <ul class="notes" id="flist"></ul>
   </section>
-  <div class="pop hidden" id="kpop" role="dialog" aria-modal="true" aria-label="한자 사전"><div class="popin"><div class="dcard" id="kpbody"></div></div></div>
+  <div class="pop hidden" id="kpop" role="dialog" aria-modal="true" aria-label="한자 사전"><div class="popin"><div class="popbar"><b id="kptitle">한자 사전</b><button class="kpclose" id="kpclose">닫기 ✕</button></div><div class="dcard" id="kpbody"></div></div></div>
   <div class="toast hidden" id="toast"><span id="tmsg"></span><button id="undo">되돌리기</button></div>
   <section id="play" class="hidden">
     <div class="card" id="card">
@@ -211,7 +261,7 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
     <div class="fb"><p id="msg"></p><div class="row" style="margin:0"><button class="btn ghost" id="prev">← 이전 문제</button><button class="btn ghost hidden" id="redo">다시 풀기</button><button class="btn ghost" id="quit">그만하기</button><button class="btn hidden" id="next">다음 역 →</button></div></div>
   </section>
   <section id="end" class="hidden end"></section>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.1 · 2026.11.28</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.3 · 2026.11.29</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -221,7 +271,7 @@ const GRAMRAW=[["わたし＿{学生|がくせい}です。", "は", "は,を,�
 const HIRA="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ";
 const KATA="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダデドバビブベボパピプペポ";
 const ROMA="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da de do ba bi bu be bo pa pi pu pe po".split(" ");
-const TRICK=[["一人","ひとり","いちにん,ひとにん,いちり"],["二人","ふたり","ににん,ふたにん,にり"],["四時","よじ","しじ,よんじ,よっじ"],["九時","くじ","きゅうじ,くうじ,こじ"],["四月","しがつ","よんがつ,よがつ,しげつ"],["九月","くがつ","きゅうがつ,くげつ,ここのがつ"],["二十日","はつか","にじゅうにち,はつにち,ふつか"],["八日","ようか","はちにち,やっか,よっか"],["三日","みっか","さんにち,みか,みつか"],["六百","ろっぴゃく","ろくひゃく,ろっひゃく,ろくびゃく"],["三百","さんびゃく","さんひゃく,さんぴゃく,みひゃく"],["一本","いっぽん","いちほん,いっぼん,いちぽん"],["三本","さんぼん","さんほん,さんぽん,みほん"],["大人","おとな","だいにん,おおひと,たいじん"],["今年","ことし","いまとし,こんねん,きょねん"],["今朝","けさ","いまあさ,こんちょう,きょうあさ"],["上手","じょうず","うえて,じょうて,かみず"],["下手","へた","したて,げた,かしゅ"],["外国","がいこく","そとこく,がいごく,ほかこく"],["一日","ついたち","いちにち,ひとひ,いっぴ"],["七日","なのか","しちにち,ななにち,なのにち"],["九日","ここのか","きゅうにち,くにち,ここのにち"],["八百","はっぴゃく","はちひゃく,はっひゃく,はちびゃく"],["三千","さんぜん","さんせん,みせん,さんちぇん"],["一杯","いっぱい","いちはい,いっはい,いちばい"],["三階","さんがい","さんかい,みかい,さんけい"],["一分","いっぷん","いちふん,いっふん,いちぶん"]].map(([w,r,d])=>({w,r,d:d.split(",")}));
+const TRICK=[["一人","ひとり","ひとにん,いちり,ひどり"],["二人","ふたり","ふたにん,ふだり,にり"],["四時","よじ","しじ,よんじ,よっじ"],["九時","くじ","きゅうじ,くうじ,こじ"],["四月","しがつ","よんがつ,よがつ,しげつ"],["九月","くがつ","きゅうがつ,くげつ,ここのがつ"],["二十日","はつか","はつにち,ふつか,にじゅうか"],["八日","ようか","はちにち,やっか,よっか"],["三日","みっか","みつか,さんか,みいか"],["六百","ろっぴゃく","ろくひゃく,ろっひゃく,ろくびゃく"],["三百","さんびゃく","さんひゃく,さんぴゃく,みひゃく"],["一本","いっぽん","いちほん,いっぼん,いちぽん"],["三本","さんぼん","さんほん,さんぽん,みほん"],["大人","おとな","だいにん,おおにん,たいにん"],["今年","ことし","いまとし,こんとし,きょねん"],["今朝","けさ","いまあさ,こんあさ,きょうあさ"],["上手","じょうず","うえて,じょうて,かみず"],["下手","へた","したで,げた,かしゅ"],["外国","がいこく","そとこく,がいごく,ほかこく"],["一日","ついたち","ひとにち,いちか,ついだち"],["七日","なのか","なのにち,ななか,しちか"],["九日","ここのか","くにち,ここのにち,きゅうか"],["八百","はっぴゃく","はちひゃく,はっひゃく,はちびゃく"],["三千","さんぜん","さんせん,みせん,さんちぇん"],["一杯","いっぱい","いちはい,いっはい,いっばい"],["三階","さんがい","みかい,さんけい,さんがえ"],["一分","いっぷん","いちふん,いっふん,いちぷん"]].map(([w,r,d])=>({w,r,d:d.split(",")}));
 const GRAM=GRAMRAW.map(([s,a,o,k,p])=>({s,a,o:o.split(","),k,p}));
 
 const $=id=>document.getElementById(id);
@@ -331,10 +381,10 @@ function toggles(){
 }
 function home(){
   const best=store.get("n5best")||{};
-  $("modes").innerHTML=MODES.map(m=>{const left=bagLeft(m);return`<button class="mode" data-m="${m.id}"><span class="g">${m.g}</span><h3>${m.t}</h3><p>${m.d} · ${m.n}${m.unit}</p><span class="best">${best[m.id]!=null?`최고 ${best[m.id]}/10 · `:""}${bagGet(m).lap}바퀴째 · 남은 문제 ${left}</span></button>`}).join("")+`<button class="mode dict-open" data-d="1"><span class="g">典</span><h3>한자 사전</h3><p>N5 한자 ${KAN.length}자의 뜻·음훈·부수·획수·예시 단어</p><span class="best">검색, 획수순·부수별 정렬</span></button>`+`<button class="mode dict-open" data-n="1"><span class="g">✓</span><h3>오답 노트</h3><p>틀린 문제를 모아 다시 보기 · 외운 문제는 체크해서 빼기</p><span class="best">저장된 오답 ${wrongs().length}개</span></button>`+`<button class="mode dict-open" data-f="1"><span class="g">★</span><h3>즐겨찾기</h3><p>별표한 단어·한자·문법 모아 보기 · 즐겨찾기만 다시 풀기</p><span class="best">즐겨찾기 ${favs().length}개</span></button>`;
+  $("modes").innerHTML=MODES.map(m=>{const left=bagLeft(m);return`<button class="mode" data-m="${m.id}"><span class="g">${m.g}</span><h3>${m.t}</h3><p>${m.d} · ${m.n}${m.unit}</p><span class="best">${best[m.id]!=null?`최고 ${best[m.id]}/10 · `:""}${bagGet(m).lap}바퀴째 · 남은 문제 ${left}</span></button>`}).join("")+`<button class="mode dict-open" data-x="1"><span class="g">試</span><h3>실전 모의고사</h3><p>실제 N5 형식 · 문자·어휘 / 문법·독해 / 청해 · 3회분</p><span class="best">세 영역을 다 풀면 결과와 문항별 해설</span></button>`+`<button class="mode dict-open" data-d="1"><span class="g">典</span><h3>한자 사전</h3><p>N5 한자 ${KAN.length}자의 뜻·음훈·부수·획수·예시 단어</p><span class="best">검색, 획수순·부수별 정렬</span></button>`+`<button class="mode dict-open" data-n="1"><span class="g">✓</span><h3>오답 노트</h3><p>틀린 문제를 모아 다시 보기 · 외운 문제는 체크해서 빼기</p><span class="best">저장된 오답 ${wrongs().length}개</span></button>`+`<button class="mode dict-open" data-f="1"><span class="g">★</span><h3>즐겨찾기</h3><p>별표한 단어·한자·문법 모아 보기 · 즐겨찾기만 다시 풀기</p><span class="best">즐겨찾기 ${favs().length}개</span></button>`;
   show("home");setTrack(0,[]);$("sc").textContent=0;$("st").textContent=0;$("no").textContent="0/10";toggles();
 }
-function show(id){for(const s of["home","play","end","dict","notes","favs"])$(s).classList.toggle("hidden",s!==id)}
+function show(id){for(const s of["home","play","end","dict","notes","favs","exams","examrun"])$(s).classList.toggle("hidden",s!==id);document.body.classList.toggle("xmode",id==="exams"||id==="examrun")}
 function setTrack(n,res,len=10){
   $("stops").innerHTML=Array.from({length:len+1},(_,i)=>`<i class="${i===0?(res.some(x=>x!=null)?"done":""):res[i-1]===true?"done":res[i-1]===false?"bad":""}"></i>`).join("");
   $("train").style.left=`${n/len*100}%`;
@@ -408,7 +458,7 @@ function loadVoice(){try{jaVoice=speechSynthesis.getVoices().find(v=>/^ja/i.test
 try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(jaVoice)u.voice=jaVoice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 
-$("modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;if(b.dataset.d)openDict();else if(b.dataset.n)openNotes();else if(b.dataset.f)openFavs();else start(b.dataset.m)});
+$("modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;if(b.dataset.x)openExams();else if(b.dataset.d)openDict();else if(b.dataset.n)openNotes();else if(b.dataset.f)openFavs();else start(b.dataset.m)});
 let dsel=0,dlist=[];
 const toKata=q=>q.replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
 function openDict(){S=null;show("dict");setTrack(0,[]);renderDict();}
@@ -425,15 +475,15 @@ function renderDict(){
   renderCard();
 }
 function renderCard(popup){
-  const k=KAN[dsel],tgt=popup?$("kpbody"):$("dcard");(popup?$("dcard"):$("kpbody")).innerHTML="";
+  const k=KAN[dsel],tgt=popup?$("kpbody"):$("dcard");(popup?$("dcard"):$("kpbody")).innerHTML="";curC=k.c;
   const ex=VOC.filter(v=>v.w.includes(k.c)).slice(0,8);
   const pos=dlist.findIndex(x=>x.i===dsel);
-  tgt.innerHTML=(popup?`<button class="kpclose" id="kpclose" aria-label="닫기">✕</button>`:"")+`<button class="star" id="dstar" aria-label="즐겨찾기" aria-pressed="${isFav("kanji",dsel)}" title="즐겨찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button><div class="dbig">${esc(k.c)}</div><div class="dh">${esc(k.h)}</div>
+  tgt.innerHTML=`<button class="star" id="dstar" aria-label="즐겨찾기" aria-pressed="${isFav("kanji",dsel)}" title="즐겨찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button><div class="dbig">${esc(k.c)}</div><div class="dh">${esc(k.h)}</div>
   <dl class="dl"><dt>음독</dt><dd class="jp">${esc(k.on||"—")}</dd><dt>훈독</dt><dd class="jp">${esc(k.kun||"—")}</dd>
   <dt>부수</dt><dd><span class="rad">${esc(k.rad)}</span>${esc(k.radn)}</dd><dt>획수</dt><dd>${k.st}획</dd>
   <dt>예시 단어</dt><dd>${ex.length?`<ul class="ex">${ex.map(v=>`<li><button class="exb" data-say="${esc(v.r)}"><b>${esc(v.w)}</b><span class="jp">${esc(v.r)}</span><span>${esc(v.k)}</span></button></li>`).join("")}</ul>`:'<span style="color:var(--mute);font-weight:400">N5 단어장에 예시가 없어요</span>'}</dd></dl>
   <div class="so"><h4>획순 (${k.st}획)</h4>${soSVG(k.c)}<div class="soctl"><button class="btn ghost" id="sprev" aria-label="이전 획">←</button><b id="sstep"></b><button class="btn ghost" id="snext" aria-label="다음 획">→</button><button class="btn" id="splay">처음부터 재생</button></div>
-  <div class="strip">${(STROKES[k.c]?.p||[]).map((_,i)=>`<button class="fr" data-s="${i+1}" aria-label="${i+1}획째"><i>${i+1}</i><svg viewBox="0 0 109 109">${STROKES[k.c].p.map((d,j)=>`<path class="${j<i?"":j===i?"cur":"g"}" d="${d}"/>`).join("")}</svg></button>`).join("")}</div></div>
+  ${stripHTML(k.c)}</div>
   <p class="dnote">훈독의 괄호 안은 뒤에 붙는 히라가나(오쿠리가나)예요. 예시 단어를 누르면 발음을 들을 수 있어요.</p>
   ${popup?"":`<div class="dnav"><button class="btn ghost" id="dprev" ${pos<=0?"disabled":""}>← 이전 한자</button><button class="btn ghost" id="dnext" ${pos<0||pos>=dlist.length-1?"disabled":""}>다음 한자 →</button></div>`}`;
   requestAnimationFrame(()=>soShow(0,true));
@@ -450,9 +500,20 @@ function gloss(q,o){
   return"";
 }
 const KIDX=Object.fromEntries(KAN.map((k,i)=>[k.c,i]));
-const linkKanji=h=>h.replace(/(<[^>]*>)|([\u4e00-\u9fff])/g,(m,t,c)=>t?t:(c in KIDX?`<span class="kj" data-c="${c}" role="button" tabindex="0" aria-label="${c} 한자 사전 열기">${c}</span>`:c));
+const EXSET=new Set([..."丈両並丸主乗乳事交京仕仮低住体作使供便借傘働元兄全公写冬冷切初利勉動勢勤匹医危卵厚去取可台号同向吸吹呂味呼咲員問喫回困図園地堂塩壁士声売変夏夕夜太夫奥好妹姉始婚嫌字官室家宿富寒寝封局屋巡差布帰帽平広座庫庭廊建弁引弟弱強弾当待徒忘忙悪意愛戸所抵押持掃授掛撮教散文料方旅族早明易映春昨昼晩晴暇暑暖暗曇曲有服朝期机村杯板枚果棚椅業楽構横橋機次欲歌止歩歯歳死段汚池油泳洋洗浴海消涼渡漢濯灰点無煙熱片牛物犬狭猫玄理瓶甘産用田町画留番疲病痛登皆皿真眼着知短石砂碗磨祖私秋穿窓章符筆筒答箱箸糖紅紙細終結絵綺緑緒締練置美習者肉背脱腹自船色若英茶草荷菓菜葉蔵薄薬被要覚親角計誌誕誰警豚財貸貼賑質赤走起転軽辛辞近返速遅遊達違遠邪部郵酒醤重野鉄鉛銀鍵鏡門閉開間関阪降院除階隣雑難雪雲青静面靴鞄韓音頭頼題顔願風飛飯飴館鳥鳴鶏鹸麗黄黒鼻"]);
+let EXTRA=null,curC="";
+const SD=c=>STROKES[c]||(EXTRA&&EXTRA[c])||null;
+function loadExtra(){if(EXTRA)return Promise.resolve(EXTRA);return fetch("extra.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>EXTRA=j)}
+const linkKanji=h=>h.replace(/(<[^>]*>)|([\u4e00-\u9fff])/g,(m,t,c)=>t?t:((c in KIDX||EXSET.has(c))?`<span class="kj" data-c="${c}" role="button" tabindex="0" aria-label="${c} 한자 사전 열기">${c}</span>`:c));
 let popSaved=null,popFocus=null;
-function openKPop(c){if(!(c in KIDX))return;if(popSaved==null)popSaved=dsel;popFocus=document.activeElement;dsel=KIDX[c];$("kpop").classList.remove("hidden");renderCard(true);setTimeout(()=>$("kpclose")&&$("kpclose").focus(),0)}
+function openKPop(c){
+  if(!(c in KIDX)&&!EXSET.has(c))return;
+  popFocus=document.activeElement;$("kpop").classList.remove("hidden");$("kptitle").textContent=c in KIDX?"한자 사전":"한자 획순";
+  setTimeout(()=>$("kpclose").focus(),0);
+  if(c in KIDX){if(popSaved==null)popSaved=dsel;dsel=KIDX[c];renderCard(true);return}
+  $("kpbody").innerHTML='<p class="dnote" style="text-align:center;padding:40px 0">불러오는 중…</p>';
+  loadExtra().then(()=>{if(!$("kpop").classList.contains("hidden"))renderExtra(c)}).catch(()=>{$("kpbody").innerHTML='<p class="dnote" style="text-align:center;padding:40px 0">획순 데이터를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
+}
 function closeKPop(){soTimer.forEach(clearTimeout);$("kpop").classList.add("hidden");$("kpbody").innerHTML="";if(popSaved!=null){dsel=popSaved;popSaved=null}if(!$("dict").classList.contains("hidden"))renderCard();try{popFocus&&popFocus.focus()}catch(e){}}
 document.addEventListener("click",e=>{const k=e.target.closest(".kj");if(k){e.preventDefault();e.stopPropagation();openKPop(k.dataset.c)}},true);
 $("kpop").addEventListener("click",e=>{if(e.target===$("kpop"))closeKPop()});
@@ -460,8 +521,20 @@ document.addEventListener("keydown",e=>{
   if(!$("kpop").classList.contains("hidden")){if(e.key==="Escape")closeKPop();e.stopImmediatePropagation();return}
   const k=e.target.closest&&e.target.closest(".kj");if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopImmediatePropagation();openKPop(k.dataset.c)}
 },true);
+function stripHTML(c){const d=SD(c);if(!d)return"";return`<div class="strip">${d.p.map((_,i)=>`<button class="fr" data-s="${i+1}" aria-label="${i+1}획째"><i>${i+1}</i><svg viewBox="0 0 109 109">${d.p.map((p,j)=>`<path class="${j<i?"":j===i?"cur":"g"}" d="${p}"/>`).join("")}</svg></button>`).join("")}</div>`}
+function soBlock(c,st){return`<div class="so"><h4>획순 (${st}획)</h4>${soSVG(c)}<div class="soctl"><button class="btn ghost" id="sprev" aria-label="이전 획">←</button><b id="sstep"></b><button class="btn ghost" id="snext" aria-label="다음 획">→</button><button class="btn" id="splay">처음부터 재생</button></div>${stripHTML(c)}</div>`}
+function renderExtra(c){
+  const d=EXTRA[c];curC=c;$("dcard").innerHTML="";
+  const ex=VOC.filter(v=>v.w.includes(c)).slice(0,8);
+  $("kpbody").innerHTML=`<div class="dbig">${esc(c)}</div><div class="dh" style="font-size:15px;color:var(--mute)">N5 범위 밖 한자 (참고용)</div>
+  <dl class="dl">${d.rad?`<dt>부수</dt><dd><span class="rad">${esc(d.rad)}</span>${esc(d.radn)}</dd>`:""}<dt>획수</dt><dd>${d.st}획</dd>
+  <dt>예시 단어</dt><dd>${ex.length?`<ul class="ex">${ex.map(v=>`<li><button class="exb" data-say="${esc(v.r)}"><b>${esc(v.w)}</b><span class="jp">${esc(v.r)}</span><span>${esc(v.k)}</span></button></li>`).join("")}</ul>`:'<span style="color:var(--mute);font-weight:400">단어장에 이 한자가 들어간 단어가 없어요</span>'}</dd></dl>
+  ${soBlock(c,d.st)}
+  <p class="dnote">N5 시험 범위 밖의 한자라 뜻·음훈 대신 예시 단어와 획순을 보여 드려요. 단어를 누르면 발음을 들을 수 있어요.</p>`;
+  requestAnimationFrame(()=>soShow(0,true));
+}
 function soSVG(c){
-  const d=STROKES[c];if(!d)return"";
+  const d=SD(c);if(!d)return"";
   return`<svg class="soani" id="soani" viewBox="0 0 109 109" role="img" aria-label="${esc(c)} 획순"><path class="gd" d="M54.5 0V109M0 54.5H109"/>${d.p.map(p=>`<path class="gh" d="${p}"/>`).join("")}${d.p.map((p,i)=>`<path class="sk" data-i="${i}" d="${p}"/>`).join("")}${d.n.map((n,i)=>`<text data-i="${i}" x="${n[0]}" y="${n[1]}">${i+1}</text>`).join("")}</svg>`;
 }
 let soStep=0,soTimer=[];
@@ -487,11 +560,10 @@ function soShow(step,animate){
 function pickK(i,scroll){dsel=i;document.querySelectorAll(".kt").forEach(t=>t.setAttribute("aria-current",+t.dataset.k===i));renderCard();if(scroll&&matchMedia("(max-width:700px)").matches)$("dcard").scrollIntoView({behavior:"smooth",block:"start"})}
 $("dgrid").addEventListener("click",e=>{const t=e.target.closest(".kt");if(t)pickK(+t.dataset.k,true)});
 function cardClick(e){
-  if(e.target.closest("#kpclose")){closeKPop();return}
   const b=e.target.closest(".exb");if(b){speak(b.dataset.say);return}
   if(e.target.closest("#dstar")){undoFn=null;const on=toggleFav("kanji",dsel);e.target.closest("#dstar").setAttribute("aria-pressed",on);toast(on?"즐겨찾기에 넣었어요":"즐겨찾기에서 뺐어요");if(!on&&!$("dict").classList.contains("hidden")&&$("dfav").getAttribute("aria-pressed")==="true")renderDict();return}
   const fr=e.target.closest(".fr");if(fr){soShow(+fr.dataset.s);return}
-  const N=(STROKES[KAN[dsel].c]?.p||[]).length;
+  const N=(SD(curC)?.p||[]).length;
   if(e.target.id==="splay"){soShow(0,true);return}
   if(e.target.id==="sprev"){soShow(Math.max(1,soStep-1));return}
   if(e.target.id==="snext"){soShow(Math.min(N,soStep+1));return}
@@ -501,6 +573,7 @@ function cardClick(e){
 }
 $("dcard").addEventListener("click",cardClick);
 $("kpbody").addEventListener("click",cardClick);
+$("kpclose").addEventListener("click",closeKPop);
 
 $("dq").addEventListener("input",renderDict);$("dsort").addEventListener("change",renderDict);
 $("dback").addEventListener("click",home);
@@ -613,6 +686,197 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft"&&e.target.tagName!=="INPUT")prev();
   else if(e.key==="ArrowRight"&&e.target.tagName!=="INPUT")next();
 });
+
+/* ───── 실전 모의고사 ───── */
+let EXAMS=null,X=null,xTick=0,xSpeakTok=0;
+const XKEY="n5exam_run",XRES=id=>"n5exam_res_"+id;
+const XSEC=["moji","bunpo","listen"];
+function loadExams(){if(EXAMS)return Promise.resolve(EXAMS);return fetch("exams.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>EXAMS=j)}
+const fmtJP=t=>ruby(t).replace(/⟨/g,'<span class="ul">').replace(/⟩/g,"</span>").replace(/★/g,'<span class="stb">★</span>');
+const speakText=t=>kana(String(t)).replace(/[⟨⟩]/g,"");
+const flatQs=(ex,si)=>{const out=[];let n=0;ex.sections[si].parts.forEach((p,pi)=>p.qs.forEach((q,qi)=>{n++;out.push({p,pi,q,qi,num:ex.sections[si].key==="listen"?qi+1:n})}));return out};
+function fmtTime(s){s=Math.max(0,s|0);return`${String(s/60|0).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
+
+function openExams(){S=null;stopX();show("exams");setTrack(0,[]);$("exams").innerHTML='<p class="dnote" style="padding:30px 0;text-align:center">모의고사를 불러오는 중…</p>';
+  loadExams().then(renderExamList).catch(()=>{$("exams").innerHTML='<p class="dnote" style="padding:30px 0;text-align:center">모의고사를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><div class="row"><button class="btn ghost" data-xa="home">← 노선 선택</button></div>'})}
+function renderExamList(){
+  const run=store.get(XKEY);
+  $("exams").innerHTML=`<div class="nhead"><button class="btn ghost" data-xa="home">← 노선 선택</button></div>
+  <p class="intro" style="margin:0 0 6px">실제 JLPT N5와 같은 구성(문자·어휘 21문항 20분 · 문법·독해 22문항 40분 · 청해 24문항 30분)으로 새로 만든 모의고사예요. 세 영역을 모두 풀면 결과와 문항별 해설을 보여 드려요.</p>
+  <p class="xnote">기출문제를 옮긴 것이 아니라 실제 형식에 맞춰 만든 연습 문제예요. 청해는 기기의 일본어 음성이 대본을 읽어 줘요. 실제 시험의 그림 대신 상황 설명을 글로 보여 줘요.</p>
+  <div class="xlist">${EXAMS.map(ex=>{const r=store.get(XRES(ex.id));const going=run&&run.id===ex.id;
+    return`<div class="xcard"><h3>${esc(ex.title)}</h3>
+    <p>${r?`최근 결과 ${r.total}/180점 · ${r.pass?"합격권":"불합격권"} (${esc(r.date)})`:"아직 응시하지 않았어요"}</p>
+    ${going?`<p style="color:var(--red);font-weight:600">풀던 시험이 있어요 · ${esc(ex.sections[run.si].name)}</p>`:""}
+    <div class="row">${going?`<button class="btn" data-xa="resume" data-id="${ex.id}">이어서 풀기</button><button class="btn ghost" data-xa="start" data-id="${ex.id}">처음부터 다시</button>`:`<button class="btn" data-xa="start" data-id="${ex.id}">응시하기</button>`}${r?`<button class="btn ghost" data-xa="review" data-id="${ex.id}">결과·해설 보기</button>`:""}</div></div>`}).join("")}</div>`;
+}
+function startExam(id,resume){
+  const ex=EXAMS.find(e=>e.id===id);
+  if(resume){X=store.get(XKEY);X.ex=ex}else{
+    X={id,si:0,i:0,ans:{moji:[],bunpo:[],listen:[]},left:{moji:20*60,bunpo:40*60,listen:30*60},plays:{},once:false,started:false,ex};
+  }
+  sectionIntro();
+}
+function saveX(){if(!X)return;const {ex,...rest}=X;store.set(XKEY,rest)}
+function stopX(){clearInterval(xTick);xTick=0;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}}
+function sectionIntro(){
+  stopX();show("examrun");const sec=X.ex.sections[X.si],n=flatQs(X.ex,X.si).length;
+  const lis=sec.key==="listen";
+  $("examrun").innerHTML=`<div class="xcard" style="text-align:center;padding:28px 18px">
+   <span class="tag">${esc(X.ex.title)} · ${X.si+1}/3 영역</span>
+   <h2 style="font:900 clamp(26px,6vw,36px)/1.2 'Zen Maru Gothic';margin:14px 0 6px">${esc(sec.name)}</h2>
+   <p style="font-size:17px;margin:0">${n}문항 · ${sec.min}분 ${X.left[sec.key]<sec.min*60?`(남은 시간 ${fmtTime(X.left[sec.key])})`:""}</p>
+   ${lis?`<p class="xnote">소리를 켜 주세요. 문제마다 '듣기' 버튼을 누르면 대본이 재생돼요. 남자·여자는 음높이를 다르게 해서 구분해요.</p>
+   <div class="toggles" style="justify-content:center"><button class="tg" id="xonce" aria-pressed="${X.once}">실전처럼 한 번만 듣기</button></div>`:`<p class="xnote">시간이 끝나면 이 영역은 자동으로 제출돼요. 제출 전까지는 답을 바꿀 수 있어요.</p>`}
+   <div class="row" style="justify-content:center"><button class="btn" data-xa="go">${X.started&&X.ans[sec.key].length?"이어서 풀기":"시작하기"}</button><button class="btn ghost" data-xa="list">나중에 하기</button></div></div>`;
+}
+function runSection(){
+  X.started=true;show("examrun");renderXQ();
+  clearInterval(xTick);xTick=setInterval(()=>{
+    if(document.visibilityState!=="visible")return;
+    const k=X.ex.sections[X.si].key;X.left[k]--;const t=$("xtime");if(t){t.textContent=fmtTime(X.left[k]);t.classList.toggle("low",X.left[k]<=120)}
+    if(X.left[k]%5===0)saveX();
+    if(X.left[k]<=0){toast("시간이 끝나서 이 영역을 제출했어요");undoFn=null;submitSection()}
+  },1000);
+}
+function renderXQ(grid){
+  const sec=X.ex.sections[X.si],list=flatQs(X.ex,X.si),cur=list[X.i],q=cur.q,p=cur.p,key=sec.key,ans=X.ans[key];
+  const lis=key==="listen",psg=q.passage||p.passage;
+  const answered=ans.filter(v=>v!=null).length;
+  let stem="";
+  if(lis){
+    const pk=key+X.i,played=X.plays[pk]||0;
+    stem=`<button class="play" id="xplay" ${X.once&&played?"disabled":""}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>${played?"다시 듣기":"듣기"}</button><span class="lstat" id="xlstat">${X.once&&played?"이미 들었어요 (실전 모드)":""}</span>
+    ${q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""}`;
+  }else stem=`<span class="xstem">${fmtJP(q.s)}</span>`;
+  const opts=q.o.map((o,j)=>`<button class="xo" data-j="${j}" aria-pressed="${ans[X.i]===j}"><i>${j+1}</i>${q.spoken?`<span style="color:var(--mute)">${j+1}번</span>`:fmtJP(o)}</button>`).join("");
+  $("examrun").innerHTML=`<div class="xbar"><div><b>${esc(X.ex.title)}</b> <span class="sec">${esc(sec.name)}</span></div><div class="timer" id="xtime">${fmtTime(X.left[key])}</div></div>
+  <p class="xpart"><b>${esc(p.title)}</b>${esc(p.name)} · ${esc(p.inst)}</p>
+  ${psg&&!lis?`<div class="xpsg jp">${fmtJP(psg)}</div>`:""}
+  <div class="xq"><span class="no">${lis?`${cur.pi+1}-${cur.num}`:cur.num}</span>${stem}<div class="xopts">${opts}</div></div>
+  <div class="xnav"><button class="btn ghost" data-xa="prev" ${X.i===0?"disabled":""}>← 이전</button><button class="btn ghost" data-xa="grid">문제 목록 ${answered}/${list.length}</button>${X.i<list.length-1?`<button class="btn" data-xa="next">다음 →</button>`:`<button class="btn" data-xa="submit">영역 제출</button>`}</div>
+  <div class="xgrid ${grid?"":"hidden"}" id="xgrid">${list.map((c,i)=>`<button class="xn ${ans[i]!=null?"done":""} ${i===X.i?"cur":""}" data-go="${i}" aria-label="${i+1}번">${key==="listen"?`${c.pi+1}-${c.num}`:c.num}</button>`).join("")}</div>
+  ${!grid?"":`<div class="row"><button class="btn" data-xa="submit">이 영역 제출하기</button></div>`}`;
+  $("no").textContent=`${X.i+1}/${list.length}`;
+}
+function voiceFor(who){
+  let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}catch(e){}
+  const male=vs.find(v=>/otoya|hattori|ichiro|keita|daichi|male|男/i.test(v.name)),female=vs.find(v=>/kyoko|o-ren|sayaka|haruka|ayumi|nanami|female|女/i.test(v.name));
+  if(who==="M")return{v:male||female||vs[0],pitch:male?1:.72};
+  if(who==="F")return{v:female||vs[0],pitch:female?1.05:1.2};
+  return{v:female||vs[0],pitch:1};
+}
+function sayOne(text,who,tok){return new Promise(res=>{
+  if(tok!==xSpeakTok)return res();
+  let done=false;const fin=()=>{if(!done){done=true;res()}};
+  try{const u=new SpeechSynthesisUtterance(speakText(text)),vv=voiceFor(who);u.lang="ja-JP";if(vv.v)u.voice=vv.v;u.pitch=vv.pitch;u.rate=.92;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
+  setTimeout(fin,1500+speakText(text).length*260);
+})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function playQ(q,tok,onStat){
+  const seq=[];
+  if(q.lead)seq.push(["N",q.lead],[0,900]);
+  if(q.sit)seq.push(["N",q.sit],[0,700]);
+  for(const [w,t] of q.script||[])seq.push([w,t],[0,350]);
+  if(q.ask)seq.push([0,700],["N",q.ask]);
+  if(q.spoken){seq.push([0,700]);q.o.forEach((o,j)=>seq.push(["N",["いち","に","さん"][j]+"。"],[0,250],["F",o],[0,600]))}
+  for(const [w,t] of seq){if(tok!==xSpeakTok)return;if(w===0){await wait(t);continue}onStat&&onStat();await sayOne(t,w,tok)}
+}
+function xPlay(){
+  const key="listen",pk=key+X.i,q=flatQs(X.ex,X.si)[X.i].q;
+  if(X.once&&X.plays[pk])return;
+  X.plays[pk]=(X.plays[pk]||0)+1;saveX();
+  xSpeakTok++;const tok=xSpeakTok;try{speechSynthesis.cancel()}catch(e){}
+  const b=$("xplay"),st=$("xlstat");b.disabled=true;st.textContent="재생 중…";
+  playQ(q,tok).then(()=>{if(tok!==xSpeakTok)return;const b2=$("xplay"),s2=$("xlstat");if(!b2)return;
+    if(X.once){s2.textContent="이미 들었어요 (실전 모드)"}else{b2.disabled=false;b2.lastChild.textContent="다시 듣기";s2.textContent=""}});
+}
+function submitSection(){
+  stopX();const list=flatQs(X.ex,X.si),key=X.ex.sections[X.si].key;
+  X.ans[key]=list.map((_,i)=>X.ans[key][i]??null);
+  if(X.si<2){X.si++;X.i=0;saveX();sectionIntro();return}
+  finishExam();
+}
+function grade(ex,ans){
+  const r={sec:{},parts:[]};
+  ex.sections.forEach((s,si)=>{let ok=0,n=0;flatQs(ex,si).forEach((c,i)=>{n++;if(ans[s.key][i]===c.q.a)ok++});r.sec[s.key]={ok,n};
+    s.parts.forEach((p,pi)=>{let o=0;const off=flatQs(ex,si).findIndex(c=>c.pi===pi);p.qs.forEach((q,qi)=>{if(ans[s.key][off+qi]===q.a)o++});r.parts.push({s:s.key,name:p.name,ok:o,n:p.qs.length})})});
+  const lk=r.sec.moji.ok+r.sec.bunpo.ok,ln=r.sec.moji.n+r.sec.bunpo.n;
+  r.s1=Math.round(lk/ln*120);r.s2=Math.round(r.sec.listen.ok/r.sec.listen.n*60);r.total=r.s1+r.s2;
+  r.pass=r.total>=80&&r.s1>=38&&r.s2>=19;return r;
+}
+function finishExam(){
+  const ex=X.ex,r=grade(ex,X.ans),d=new Date();
+  r.date=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;r.ans=X.ans;
+  store.set(XRES(ex.id),r);try{localStorage.removeItem(XKEY)}catch(e){}
+  X=null;showResult(ex.id);
+}
+function showResult(id){
+  stopX();const ex=EXAMS.find(e=>e.id===id),r=store.get(XRES(id));show("examrun");setTrack(0,[]);
+  const secName={moji:"문자·어휘",bunpo:"문법·독해",listen:"청해"};
+  $("examrun").innerHTML=`<div class="xcard"><span class="tag">${esc(ex.title)} 결과 · ${esc(r.date)}</span>
+  <div class="pass ${r.pass?"y":"n"}">${r.pass?"합격권이에요":"조금 더 힘내요"}</div>
+  <div class="score"><div><span>예상 총점</span><b>${r.total}<small style="font-size:16px;color:var(--mute)"> / 180</small></b><span>합격 기준 80점</span></div>
+  <div><span>언어지식·독해</span><b>${r.s1}<small style="font-size:16px;color:var(--mute)"> / 120</small></b><span>기준점 38점</span></div>
+  <div><span>청해</span><b>${r.s2}<small style="font-size:16px;color:var(--mute)"> / 60</small></b><span>기준점 19점</span></div></div>
+  <div class="bars">${XSEC.map(k=>`<div><span>${secName[k]}</span><i style="--w:${r.sec[k].ok/r.sec[k].n*100}%"></i><em>${r.sec[k].ok}/${r.sec[k].n}</em></div>`).join("")}</div>
+  <details><summary style="cursor:pointer;color:var(--mute);min-height:40px">문제 유형별 정답 수</summary><div class="bars">${r.parts.map(p=>`<div><span class="jp" style="font-size:13px">${esc(p.name)}</span><i style="--w:${p.ok/p.n*100}%"></i><em>${p.ok}/${p.n}</em></div>`).join("")}</div></details>
+  <p class="xnote">점수는 정답 비율로 환산한 추정치예요. 실제 JLPT는 문항 난이도를 반영해 점수를 매기기 때문에 결과가 다를 수 있어요.</p>
+  <div class="row"><button class="btn" data-xa="review" data-id="${id}">문항별 해설 보기</button><button class="btn ghost" data-xa="reviewbad" data-id="${id}">틀린 문제만 보기</button><button class="btn ghost" data-xa="list">모의고사 목록</button></div></div>`;
+  window.scrollTo(0,0);
+}
+function showReview(id,onlyBad){
+  stopX();const ex=EXAMS.find(e=>e.id===id),r=store.get(XRES(id));show("examrun");
+  let html=`<div class="xbar"><div><b>${esc(ex.title)} 해설</b> <span class="sec">${onlyBad?"틀린 문제만":"전체 문항"}</span></div><div class="row" style="margin:0"><button class="btn ghost" data-xa="result" data-id="${id}">결과로</button></div></div>`;
+  ex.sections.forEach((s,si)=>{
+    const list=flatQs(ex,si);html+=`<h2 style="font-size:20px;margin:22px 0 4px">${esc(s.name)}</h2>`;
+    let lastP=-1;
+    list.forEach((c,i)=>{const q=c.q,mine=r.ans[s.key][i],ok=mine===q.a;if(onlyBad&&ok)return;
+      if(c.pi!==lastP){lastP=c.pi;html+=`<p class="xpart" style="margin-top:14px"><b>${esc(c.p.title)}</b>${esc(c.p.name)}</p>`;
+        if(c.p.passage&&s.key!=="listen")html+=`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(c.p.passage))}</div></details>`}
+      const lis=s.key==="listen";
+      html+=`<div class="rv ${ok?"":"wrong"}"><span class="no" style="display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:${ok?"var(--ok)":"var(--red)"};color:#fff;font-weight:800;margin-right:8px">${lis?`${c.pi+1}-${c.num}`:c.num}</span>
+      ${q.passage?`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(q.passage))}</div></details>`:""}
+      ${lis?(q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""):`<span class="xstem">${linkKanji(fmtJP(q.s))}</span>`}
+      ${lis?`<div class="scr jp">${q.lead?`<div><span>問</span><div>${linkKanji(fmtJP(q.lead))}</div></div>`:""}${q.sit?`<div><span>問</span><div>${linkKanji(fmtJP(q.sit))}</div></div>`:""}${(q.script||[]).map(([w,t])=>`<div><span>${w==="M"?"男":w==="F"?"女":""}</span><div>${linkKanji(fmtJP(t))}</div></div>`).join("")}${q.ask?`<div><span>問</span><div>${linkKanji(fmtJP(q.ask))}</div></div>`:""}</div>
+      <button class="btn ghost" data-xa="replay" data-s="${si}" data-i="${i}" style="min-height:40px;margin-top:6px">다시 듣기</button>`:""}
+      <div class="xopts">${q.o.map((o,j)=>`<div class="xo ${j===q.a?"ok":j===mine?"no":""}" style="cursor:default"><i>${j+1}</i>${linkKanji(fmtJP(o))}${j===mine?' <small style="color:var(--mute)">← 내 답</small>':""}</div>`).join("")}</div>
+      ${mine==null?`<p class="xnote" style="color:var(--red)">답을 고르지 않았어요</p>`:""}
+      <div class="exp"><b>해설</b> ${esc(q.e)}</div></div>`;
+    });
+  });
+  if(onlyBad&&!ex.sections.some((s,si)=>flatQs(ex,si).some((c,i)=>r.ans[s.key][i]!==c.q.a)))html+=`<p class="empty">틀린 문제가 없어요. 만점이에요!</p>`;
+  html+=`<div class="row"><button class="btn ghost" data-xa="result" data-id="${id}">결과로</button><button class="btn ghost" data-xa="list">모의고사 목록</button></div>`;
+  $("examrun").innerHTML=html;window.scrollTo(0,0);
+}
+function xAction(e){
+  const b=e.target.closest("[data-xa],[data-go],.xo,#xplay,#xonce");if(!b)return;
+  if(b.id==="xonce"){X.once=!X.once;b.setAttribute("aria-pressed",X.once);saveX();return}
+  if(b.id==="xplay"){xPlay();return}
+  if(b.classList.contains("xo")&&b.tagName==="BUTTON"&&X){const k=X.ex.sections[X.si].key,j=+b.dataset.j;X.ans[k][X.i]=X.ans[k][X.i]===j?null:j;saveX();
+    document.querySelectorAll("#examrun .xo").forEach(o=>o.setAttribute("aria-pressed",X.ans[k][X.i]===+o.dataset.j));
+    const n=X.ans[k].filter(v=>v!=null).length,g=document.querySelector('[data-xa="grid"]');if(g)g.textContent=`문제 목록 ${n}/${flatQs(X.ex,X.si).length}`;return}
+  if(b.dataset.go!=null){X.i=+b.dataset.go;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}saveX();renderXQ(false);window.scrollTo(0,0);return}
+  const a=b.dataset.xa,id=+b.dataset.id;
+  if(a==="home"){home();return}
+  if(a==="list"){stopX();openExams();return}
+  if(a==="start"){try{localStorage.removeItem(XKEY)}catch(e){}startExam(id,false);return}
+  if(a==="resume"){startExam(id,true);return}
+  if(a==="go"){runSection();return}
+  if(a==="prev"&&X.i>0){X.i--;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}saveX();renderXQ();window.scrollTo(0,0);return}
+  if(a==="next"){X.i++;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}saveX();renderXQ();window.scrollTo(0,0);return}
+  if(a==="grid"){const g=$("xgrid");renderXQ(g.classList.contains("hidden"));return}
+  if(a==="submit"){const k=X.ex.sections[X.si].key,n=flatQs(X.ex,X.si).length,left=n-X.ans[k].filter(v=>v!=null).length;
+    if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=left?`안 푼 문제 ${left}개 · 그래도 제출`:"정말 제출할까요? 한 번 더 누르세요";return}
+    submitSection();return}
+  if(a==="review"){showReview(id,false);return}
+  if(a==="reviewbad"){showReview(id,true);return}
+  if(a==="result"){showResult(id);return}
+  if(a==="replay"){const ex=EXAMS.find(x=>x.sections);const sec=+b.dataset.s,i=+b.dataset.i;const cur=document.querySelector(".xbar b").textContent;const exm=EXAMS.find(x=>cur.startsWith(x.title));const q=flatQs(exm,sec)[i].q;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}playQ(q,xSpeakTok);return}
+}
+$("exams").addEventListener("click",xAction);
+$("examrun").addEventListener("click",xAction);
+
 home();
 }
 </script>
