@@ -206,6 +206,8 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
 #xcap{background:var(--bg);border-radius:12px;padding:8px 12px;margin-top:10px}#xcap>div.on{background:var(--pink);border-radius:6px}
 details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:36px}
 .xnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.trk{font:400 14px/1.6 "Noto Sans KR",sans-serif;color:var(--ok);margin:2px 0 6px;white-space:normal}
+.xpsg .trk{font-size:14px}
 .hidden{display:none!important}
 @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .card.anim{animation:pop .3s ease}
@@ -263,7 +265,7 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
   </section>
   <section id="end" class="hidden end"></section>
   <div class="row hidden" id="topwrap" style="margin:28px 0 0"><button class="btn ghost" id="totop">↑ 맨 위로</button></div>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.8 · 2026.11.30</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.9 · 2026.11.30</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -697,7 +699,10 @@ let EXAMS=null,X=null,xTick=0,xSpeakTok=0;
 const XKEY="n5exam_run",XRES=id=>"n5exam_res_"+id;
 const XSEC=["moji","bunpo","listen"];
 const exHash=ex=>{const t=JSON.stringify(ex.sections.map(s=>s.parts.map(p=>p.qs.map(q=>[q.s||q.lead||q.sit||"",q.o,q.a]))));let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)};
-function loadExams(){if(EXAMS)return Promise.resolve(EXAMS);return fetch("exams.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{j.forEach(e=>e.h=exHash(e));return EXAMS=j})}
+let TR={};
+function loadExams(){if(EXAMS)return Promise.resolve(EXAMS);fetch("tr.json").then(r=>r.ok?r.json():{}).then(j=>{TR=j||{}}).catch(()=>{});return fetch("exams.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{j.forEach(e=>e.h=exHash(e));return EXAMS=j})}
+const trOf=t=>OPT.tr&&TR[t]?`<div class="trk">${esc(TR[t])}</div>`:"";
+const jpTr=t=>String(t).split("\n").map(l=>`${linkKanji(fmtJP(l))}${trOf(l)}`).join("\n");
 const fmtJP=t=>ruby(t).replace(/⟨/g,'<span class="ul">').replace(/⟩/g,"</span>").replace(/★/g,'<span class="stb">★</span>');
 const speakText=t=>kana(String(t)).replace(/[⟨⟩]/g,"");
 const flatQs=(ex,si)=>{const out=[];let n=0;ex.sections[si].parts.forEach((p,pi)=>p.qs.forEach((q,qi)=>{n++;out.push({p,pi,q,qi,num:ex.sections[si].key==="listen"?qi+1:n})}));return out};
@@ -857,20 +862,20 @@ function showResult(id){
 }
 function showReview(id,onlyBad){
   stopX();const ex=EXAMS.find(e=>e.id===id),r=store.get(XRES(id));show("examrun");
-  let html=`<div class="xbar"><div><b>${esc(ex.title)} 해설</b> <span class="sec">${onlyBad?"틀린 문제만":"전체 문항"}</span></div><div class="row" style="margin:0"><button class="btn ghost" data-xa="result" data-id="${id}">결과로</button></div></div>`;
+  let html=`<div class="xbar"><div><b>${esc(ex.title)} 해설</b> <span class="sec">${onlyBad?"틀린 문제만":"전체 문항"}</span></div><div class="row" style="margin:0"><button class="tg" id="xtr" aria-pressed="${!!OPT.tr}" data-id="${id}" data-bad="${onlyBad?1:0}">한글 번역 보기</button><button class="btn ghost" data-xa="result" data-id="${id}">결과로</button></div></div>`;
   ex.sections.forEach((s,si)=>{
     const list=flatQs(ex,si);html+=`<h2 style="font-size:20px;margin:22px 0 4px">${esc(s.name)}</h2>`;
     let lastP=-1;
     list.forEach((c,i)=>{const q=c.q,mine=r.ans[s.key][i],ok=mine===q.a;if(onlyBad&&ok)return;
       if(c.pi!==lastP){lastP=c.pi;html+=`<p class="xpart" style="margin-top:14px"><b>${esc(c.p.title)}</b>${esc(c.p.name)}</p>`;
-        if(c.p.passage&&s.key!=="listen")html+=`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(c.p.passage))}</div></details>`}
+        if(c.p.passage&&s.key!=="listen")html+=`<details class="psg" ${OPT.tr?"open":""}><summary>지문 보기</summary><div class="xpsg jp">${jpTr(c.p.passage)}</div></details>`}
       const lis=s.key==="listen";
       html+=`<div class="rv ${ok?"":"wrong"}"><span class="no" style="display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:${ok?"var(--ok)":"var(--red)"};color:#fff;font-weight:800;margin-right:8px">${lis?`${c.pi+1}-${c.num}`:c.num}</span>${q.hard?'<span class="tag" style="margin-left:4px">고난도</span>':""}
-      ${q.passage?`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(q.passage))}</div></details>`:""}
-      ${lis?(q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""):`<span class="xstem">${linkKanji(fmtJP(q.s))}</span>`}
-      ${lis?`<div class="scr jp">${q.lead?`<div><span>問</span><div>${linkKanji(fmtJP(q.lead))}</div></div>`:""}${q.sit?`<div><span>問</span><div>${linkKanji(fmtJP(q.sit))}</div></div>`:""}${(q.script||[]).map(([w,t])=>`<div><span>${w==="M"?"男":w==="F"?"女":""}</span><div>${linkKanji(fmtJP(t))}</div></div>`).join("")}${q.ask?`<div><span>問</span><div>${linkKanji(fmtJP(q.ask))}</div></div>`:""}</div>
+      ${q.passage?`<details class="psg" ${OPT.tr?"open":""}><summary>지문 보기</summary><div class="xpsg jp">${jpTr(q.passage)}</div></details>`:""}
+      ${lis?(q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""):`<span class="xstem">${linkKanji(fmtJP(q.s))}</span>${trOf(q.s)}`}
+      ${lis?`<div class="scr jp">${q.lead?`<div><span>問</span><div>${linkKanji(fmtJP(q.lead))}${trOf(q.lead)}</div></div>`:""}${q.sit?`<div><span>問</span><div>${linkKanji(fmtJP(q.sit))}${trOf(q.sit)}</div></div>`:""}${(q.script||[]).map(([w,t])=>`<div><span>${w==="M"?"男":w==="F"?"女":""}</span><div>${linkKanji(fmtJP(t))}${trOf(t)}</div></div>`).join("")}${q.ask?`<div><span>問</span><div>${linkKanji(fmtJP(q.ask))}${trOf(q.ask)}</div></div>`:""}</div>
       <button class="btn ghost" data-xa="replay" data-e="${ex.id}" data-s="${si}" data-i="${i}" style="min-height:40px;margin-top:6px">다시 듣기</button>`:""}
-      <div class="xopts">${q.o.map((o,j)=>`<div class="xo ${j===q.a?"ok":j===mine?"no":""}" style="cursor:default"><i>${j+1}</i>${linkKanji(fmtJP(o))}${j===mine?' <small style="color:var(--mute)">← 내 답</small>':""}</div>`).join("")}</div>
+      <div class="xopts">${q.o.map((o,j)=>`<div class="xo ${j===q.a?"ok":j===mine?"no":""}" style="cursor:default"><i>${j+1}</i>${linkKanji(fmtJP(o))}${j===mine?' <small style="color:var(--mute)">← 내 답</small>':""}${trOf(o)}</div>`).join("")}</div>
       ${mine==null?`<p class="xnote" style="color:var(--red)">답을 고르지 않았어요</p>`:""}
       <div class="exp"><b>해설</b> ${esc(q.e)}</div></div>`;
     });
@@ -880,8 +885,9 @@ function showReview(id,onlyBad){
   $("examrun").innerHTML=html;window.scrollTo(0,0);
 }
 function xAction(e){
-  const b=e.target.closest("[data-xa],[data-go],[data-mix],.xo,#xplay,#xonce,#xsubs");if(!b)return;
+  const b=e.target.closest("[data-xa],[data-go],[data-mix],.xo,#xplay,#xonce,#xsubs,#xtr");if(!b)return;
   if(b.id==="xonce"){X.once=!X.once;b.setAttribute("aria-pressed",X.once);saveX();return}
+  if(b.id==="xtr"){OPT.tr=!OPT.tr;store.set("n5opt",OPT);const y=window.scrollY;showReview(+b.dataset.id,b.dataset.bad==="1");window.scrollTo(0,y);return}
   if(b.id==="xsubs"){X.subs=!X.subs;b.setAttribute("aria-pressed",X.subs);saveX();return}
   if(b.dataset.mix){OPT.mix=b.dataset.mix;store.set("n5opt",OPT);applyMix();document.querySelectorAll("[data-mix]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.mix===OPT.mix));return}
   if(b.id==="xplay"){xPlay();return}
