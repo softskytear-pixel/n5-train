@@ -202,7 +202,8 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
 .rv .exp{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
 .rv .exp b{color:var(--ok)}
 .scr{margin-top:10px;font:500 16px/1.9 "Zen Maru Gothic","Noto Sans KR",sans-serif}
-.scr div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px}.scr span{color:var(--mute);font-weight:700}
+.scr>div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;padding:1px 4px}.scr>div>span{color:var(--mute);font-weight:700}
+#xcap{background:var(--bg);border-radius:12px;padding:8px 12px;margin-top:10px}#xcap>div.on{background:var(--pink);border-radius:6px}
 details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:36px}
 .xnote{font-size:14px;color:var(--mute);margin:8px 0 0}
 .hidden{display:none!important}
@@ -261,7 +262,7 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
     <div class="fb"><p id="msg"></p><div class="row" style="margin:0"><button class="btn ghost" id="prev">← 이전 문제</button><button class="btn ghost hidden" id="redo">다시 풀기</button><button class="btn ghost" id="quit">그만하기</button><button class="btn hidden" id="next">다음 역 →</button></div></div>
   </section>
   <section id="end" class="hidden end"></section>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.3 · 2026.11.29</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.4 · 2026.11.30</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -508,7 +509,7 @@ const linkKanji=h=>h.replace(/(<[^>]*>)|([\u4e00-\u9fff])/g,(m,t,c)=>t?t:((c in 
 let popSaved=null,popFocus=null;
 function openKPop(c){
   if(!(c in KIDX)&&!EXSET.has(c))return;
-  popFocus=document.activeElement;$("kpop").classList.remove("hidden");$("kptitle").textContent=c in KIDX?"한자 사전":"한자 획순";
+  popFocus=document.activeElement;$("kpop").classList.remove("hidden");$("kptitle").textContent="한자 사전";
   setTimeout(()=>$("kpclose").focus(),0);
   if(c in KIDX){if(popSaved==null)popSaved=dsel;dsel=KIDX[c];renderCard(true);return}
   $("kpbody").innerHTML='<p class="dnote" style="text-align:center;padding:40px 0">불러오는 중…</p>';
@@ -526,11 +527,11 @@ function soBlock(c,st){return`<div class="so"><h4>획순 (${st}획)</h4>${soSVG(
 function renderExtra(c){
   const d=EXTRA[c];curC=c;$("dcard").innerHTML="";
   const ex=VOC.filter(v=>v.w.includes(c)).slice(0,8);
-  $("kpbody").innerHTML=`<div class="dbig">${esc(c)}</div><div class="dh" style="font-size:15px;color:var(--mute)">N5 범위 밖 한자 (참고용)</div>
-  <dl class="dl">${d.rad?`<dt>부수</dt><dd><span class="rad">${esc(d.rad)}</span>${esc(d.radn)}</dd>`:""}<dt>획수</dt><dd>${d.st}획</dd>
+  $("kpbody").innerHTML=`<div class="dbig">${esc(c)}</div><div class="dh">${esc(d.h||"")}</div><p class="dnote" style="text-align:center;margin:-8px 0 12px">N5 범위 밖 한자 (참고용)</p>
+  <dl class="dl"><dt>음독</dt><dd class="jp">${esc(d.on||"—")}</dd><dt>훈독</dt><dd class="jp">${esc(d.kun||"—")}</dd>${d.rad?`<dt>부수</dt><dd><span class="rad">${esc(d.rad)}</span>${esc(d.radn)}</dd>`:""}<dt>획수</dt><dd>${d.st}획</dd>
   <dt>예시 단어</dt><dd>${ex.length?`<ul class="ex">${ex.map(v=>`<li><button class="exb" data-say="${esc(v.r)}"><b>${esc(v.w)}</b><span class="jp">${esc(v.r)}</span><span>${esc(v.k)}</span></button></li>`).join("")}</ul>`:'<span style="color:var(--mute);font-weight:400">단어장에 이 한자가 들어간 단어가 없어요</span>'}</dd></dl>
   ${soBlock(c,d.st)}
-  <p class="dnote">N5 시험 범위 밖의 한자라 뜻·음훈 대신 예시 단어와 획순을 보여 드려요. 단어를 누르면 발음을 들을 수 있어요.</p>`;
+  <p class="dnote">N5 시험 범위 밖의 한자예요. 음독·훈독은 KANJIDIC2에서 가져왔고 자주 쓰는 것부터 최대 4개까지 보여 줘요. 단어를 누르면 발음을 들을 수 있어요.</p>`;
   requestAnimationFrame(()=>soShow(0,true));
 }
 function soSVG(c){
@@ -718,7 +719,7 @@ function startExam(id,resume){
   sectionIntro();
 }
 function saveX(){if(!X)return;const {ex,...rest}=X;store.set(XKEY,rest)}
-function stopX(){clearInterval(xTick);xTick=0;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}}
+function stopX(){clearInterval(xTick);xTick=0;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}stopAudio()}
 function sectionIntro(){
   stopX();show("examrun");const sec=X.ex.sections[X.si],n=flatQs(X.ex,X.si).length;
   const lis=sec.key==="listen";
@@ -726,8 +727,12 @@ function sectionIntro(){
    <span class="tag">${esc(X.ex.title)} · ${X.si+1}/3 영역</span>
    <h2 style="font:900 clamp(26px,6vw,36px)/1.2 'Zen Maru Gothic';margin:14px 0 6px">${esc(sec.name)}</h2>
    <p style="font-size:17px;margin:0">${n}문항 · ${sec.min}분 ${X.left[sec.key]<sec.min*60?`(남은 시간 ${fmtTime(X.left[sec.key])})`:""}</p>
-   ${lis?`<p class="xnote">소리를 켜 주세요. 문제마다 '듣기' 버튼을 누르면 대본이 재생돼요. 남자·여자는 음높이를 다르게 해서 구분해요.</p>
-   <div class="toggles" style="justify-content:center"><button class="tg" id="xonce" aria-pressed="${X.once}">실전처럼 한 번만 듣기</button></div>`:`<p class="xnote">시간이 끝나면 이 영역은 자동으로 제출돼요. 제출 전까지는 답을 바꿀 수 있어요.</p>`}
+   ${lis?`<p class="xnote">소리를 켜 주세요. 문제마다 '듣기' 버튼을 누르면 대본이 재생돼요. 남자·여자·안내 음성은 서로 다른 목소리로 녹음돼 있어요.</p>
+   <div class="toggles" style="justify-content:center"><button class="tg" id="xonce" aria-pressed="${X.once}">실전처럼 한 번만 듣기</button><button class="tg" id="xsubs" aria-pressed="${!!X.subs}">대본 자막 보기 (연습용)</button></div>
+   <p class="xnote" style="margin-top:14px"><b>다른 앱 음악</b> (iPhone)</p>
+   <div class="chips" style="justify-content:center;margin:6px 0 0">${MIXOPTS.map(([k,l])=>`<button class="chip" data-mix="${k}" aria-pressed="${OPT.mix===k}">${l}</button>`).join("")}</div>
+   <p class="xnote">음악을 튼 채로 '소리 테스트'를 눌러 확인해 보세요. iOS 버전에 따라 '잠시 멈춤'에서 소리가 안 나면 다른 방식을 고르세요.</p>
+   <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost" data-xa="mixtest">소리 테스트</button></div>`:`<p class="xnote">시간이 끝나면 이 영역은 자동으로 제출돼요. 제출 전까지는 답을 바꿀 수 있어요.</p>`}
    <div class="row" style="justify-content:center"><button class="btn" data-xa="go">${X.started&&X.ans[sec.key].length?"이어서 풀기":"시작하기"}</button><button class="btn ghost" data-xa="list">나중에 하기</button></div></div>`;
 }
 function runSection(){
@@ -747,7 +752,7 @@ function renderXQ(grid){
   if(lis){
     const pk=key+X.i,played=X.plays[pk]||0;
     stem=`<button class="play" id="xplay" ${X.once&&played?"disabled":""}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>${played?"다시 듣기":"듣기"}</button><span class="lstat" id="xlstat">${X.once&&played?"이미 들었어요 (실전 모드)":""}</span>
-    ${q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""}`;
+    ${q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""}${X.subs?capHTML(q):""}`;
   }else stem=`<span class="xstem">${fmtJP(q.s)}</span>`;
   const opts=q.o.map((o,j)=>`<button class="xo" data-j="${j}" aria-pressed="${ans[X.i]===j}"><i>${j+1}</i>${q.spoken?`<span style="color:var(--mute)">${j+1}번</span>`:fmtJP(o)}</button>`).join("");
   $("examrun").innerHTML=`<div class="xbar"><div><b>${esc(X.ex.title)}</b> <span class="sec">${esc(sec.name)}</span></div><div class="timer" id="xtime">${fmtTime(X.left[key])}</div></div>
@@ -782,13 +787,31 @@ async function playQ(q,tok,onStat){
   if(q.spoken){seq.push([0,700]);q.o.forEach((o,j)=>seq.push(["N",["いち","に","さん"][j]+"。"],[0,250],["F",o],[0,600]))}
   for(const [w,t] of seq){if(tok!==xSpeakTok)return;if(w===0){await wait(t);continue}onStat&&onStat();await sayOne(t,w,tok)}
 }
+/* 녹음 음성(mp3) 재생. 파일이 없으면 기기 음성으로 대신 읽어요. */
+const xAudio=new Audio();xAudio.preload="auto";
+const MIXOPTS=[["solo","음악 잠시 멈춤 → 끝나면 다시 재생"],["ambient","음악과 같이 듣기"],["auto","기본 (음악이 멈춤)"]];
+function applyMix(){try{if(navigator.audioSession)navigator.audioSession.type=OPT.mix==="solo"?"transient-solo":OPT.mix==="ambient"?"ambient":"auto"}catch(e){}}
+if(!OPT.mix)OPT.mix="solo";applyMix();
+const audioName=(id,pi,qi)=>`audio/e${id}-${pi}-${qi}.mp3`;
+function qPos(ex,si,i){const c=flatQs(ex,si)[i];return{pi:c.pi,qi:c.qi}}
+function stopAudio(){try{xAudio.pause();xAudio.ontimeupdate=null;xAudio.onended=null;xAudio.onerror=null}catch(e){}}
+function playFile(ex,si,i,q,tok){return new Promise(res=>{
+  const {pi,qi}=qPos(ex,si,i);applyMix();stopAudio();
+  let fell=false;const fallback=()=>{if(fell)return;fell=true;stopAudio();playQ(q,tok).then(res)};
+  xAudio.src=audioName(ex.id,pi,qi);
+  xAudio.onended=()=>{capMark(-1);res()};xAudio.onerror=fallback;
+  xAudio.ontimeupdate=()=>{if(tok!==xSpeakTok){stopAudio();return res()}const t=xAudio.currentTime,c=q.cap||[];let k=-1;c.forEach((l,j)=>{if(t>=l.s)k=j});capMark(k)};
+  const p=xAudio.play();if(p&&p.catch)p.catch(fallback);
+})}
+function capMark(k){document.querySelectorAll("#xcap div").forEach((d,j)=>d.classList.toggle("on",j===k))}
+function capHTML(q){const c=q.cap||[];if(!c.length)return"";return`<div class="scr jp" id="xcap">${c.map(l=>`<div><span>${l.w==="M"?"男":l.w==="F"||l.w==="R"?"女":""}</span><div>${fmtJP(l.t)}</div></div>`).join("")}</div>`}
 function xPlay(){
   const key="listen",pk=key+X.i,q=flatQs(X.ex,X.si)[X.i].q;
   if(X.once&&X.plays[pk])return;
   X.plays[pk]=(X.plays[pk]||0)+1;saveX();
   xSpeakTok++;const tok=xSpeakTok;try{speechSynthesis.cancel()}catch(e){}
   const b=$("xplay"),st=$("xlstat");b.disabled=true;st.textContent="재생 중…";
-  playQ(q,tok).then(()=>{if(tok!==xSpeakTok)return;const b2=$("xplay"),s2=$("xlstat");if(!b2)return;
+  playFile(X.ex,X.si,X.i,q,tok).then(()=>{if(tok!==xSpeakTok)return;const b2=$("xplay"),s2=$("xlstat");if(!b2)return;
     if(X.once){s2.textContent="이미 들었어요 (실전 모드)"}else{b2.disabled=false;b2.lastChild.textContent="다시 듣기";s2.textContent=""}});
 }
 function submitSection(){
@@ -839,7 +862,7 @@ function showReview(id,onlyBad){
       ${q.passage?`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(q.passage))}</div></details>`:""}
       ${lis?(q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""):`<span class="xstem">${linkKanji(fmtJP(q.s))}</span>`}
       ${lis?`<div class="scr jp">${q.lead?`<div><span>問</span><div>${linkKanji(fmtJP(q.lead))}</div></div>`:""}${q.sit?`<div><span>問</span><div>${linkKanji(fmtJP(q.sit))}</div></div>`:""}${(q.script||[]).map(([w,t])=>`<div><span>${w==="M"?"男":w==="F"?"女":""}</span><div>${linkKanji(fmtJP(t))}</div></div>`).join("")}${q.ask?`<div><span>問</span><div>${linkKanji(fmtJP(q.ask))}</div></div>`:""}</div>
-      <button class="btn ghost" data-xa="replay" data-s="${si}" data-i="${i}" style="min-height:40px;margin-top:6px">다시 듣기</button>`:""}
+      <button class="btn ghost" data-xa="replay" data-e="${ex.id}" data-s="${si}" data-i="${i}" style="min-height:40px;margin-top:6px">다시 듣기</button>`:""}
       <div class="xopts">${q.o.map((o,j)=>`<div class="xo ${j===q.a?"ok":j===mine?"no":""}" style="cursor:default"><i>${j+1}</i>${linkKanji(fmtJP(o))}${j===mine?' <small style="color:var(--mute)">← 내 답</small>':""}</div>`).join("")}</div>
       ${mine==null?`<p class="xnote" style="color:var(--red)">답을 고르지 않았어요</p>`:""}
       <div class="exp"><b>해설</b> ${esc(q.e)}</div></div>`;
@@ -850,21 +873,23 @@ function showReview(id,onlyBad){
   $("examrun").innerHTML=html;window.scrollTo(0,0);
 }
 function xAction(e){
-  const b=e.target.closest("[data-xa],[data-go],.xo,#xplay,#xonce");if(!b)return;
+  const b=e.target.closest("[data-xa],[data-go],[data-mix],.xo,#xplay,#xonce,#xsubs");if(!b)return;
   if(b.id==="xonce"){X.once=!X.once;b.setAttribute("aria-pressed",X.once);saveX();return}
+  if(b.id==="xsubs"){X.subs=!X.subs;b.setAttribute("aria-pressed",X.subs);saveX();return}
+  if(b.dataset.mix){OPT.mix=b.dataset.mix;store.set("n5opt",OPT);applyMix();document.querySelectorAll("[data-mix]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.mix===OPT.mix));return}
   if(b.id==="xplay"){xPlay();return}
   if(b.classList.contains("xo")&&b.tagName==="BUTTON"&&X){const k=X.ex.sections[X.si].key,j=+b.dataset.j;X.ans[k][X.i]=X.ans[k][X.i]===j?null:j;saveX();
     document.querySelectorAll("#examrun .xo").forEach(o=>o.setAttribute("aria-pressed",X.ans[k][X.i]===+o.dataset.j));
     const n=X.ans[k].filter(v=>v!=null).length,g=document.querySelector('[data-xa="grid"]');if(g)g.textContent=`문제 목록 ${n}/${flatQs(X.ex,X.si).length}`;return}
-  if(b.dataset.go!=null){X.i=+b.dataset.go;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}saveX();renderXQ(false);window.scrollTo(0,0);return}
+  if(b.dataset.go!=null){X.i=+b.dataset.go;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}stopAudio();saveX();renderXQ(false);window.scrollTo(0,0);return}
   const a=b.dataset.xa,id=+b.dataset.id;
   if(a==="home"){home();return}
   if(a==="list"){stopX();openExams();return}
   if(a==="start"){try{localStorage.removeItem(XKEY)}catch(e){}startExam(id,false);return}
   if(a==="resume"){startExam(id,true);return}
   if(a==="go"){runSection();return}
-  if(a==="prev"&&X.i>0){X.i--;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}saveX();renderXQ();window.scrollTo(0,0);return}
-  if(a==="next"){X.i++;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}saveX();renderXQ();window.scrollTo(0,0);return}
+  if(a==="prev"&&X.i>0){X.i--;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}stopAudio();saveX();renderXQ();window.scrollTo(0,0);return}
+  if(a==="next"){X.i++;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}stopAudio();saveX();renderXQ();window.scrollTo(0,0);return}
   if(a==="grid"){const g=$("xgrid");renderXQ(g.classList.contains("hidden"));return}
   if(a==="submit"){const k=X.ex.sections[X.si].key,n=flatQs(X.ex,X.si).length,left=n-X.ans[k].filter(v=>v!=null).length;
     if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=left?`안 푼 문제 ${left}개 · 그래도 제출`:"정말 제출할까요? 한 번 더 누르세요";return}
@@ -872,7 +897,8 @@ function xAction(e){
   if(a==="review"){showReview(id,false);return}
   if(a==="reviewbad"){showReview(id,true);return}
   if(a==="result"){showResult(id);return}
-  if(a==="replay"){const ex=EXAMS.find(x=>x.sections);const sec=+b.dataset.s,i=+b.dataset.i;const cur=document.querySelector(".xbar b").textContent;const exm=EXAMS.find(x=>cur.startsWith(x.title));const q=flatQs(exm,sec)[i].q;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}playQ(q,xSpeakTok);return}
+  if(a==="replay"){const sec=+b.dataset.s,i=+b.dataset.i,exm=EXAMS.find(x=>x.id===+b.dataset.e);const q=flatQs(exm,sec)[i].q;xSpeakTok++;try{speechSynthesis.cancel()}catch(e){}playFile(exm,sec,i,q,xSpeakTok);return}
+  if(a==="mixtest"){xSpeakTok++;const q=flatQs(X.ex,2)[0].q;playFile(X.ex,2,0,q,xSpeakTok);setTimeout(()=>{if(!xAudio.paused){stopAudio()}},6000);return}
 }
 $("exams").addEventListener("click",xAction);
 $("examrun").addEventListener("click",xAction);
