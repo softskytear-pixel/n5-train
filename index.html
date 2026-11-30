@@ -262,7 +262,7 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
     <div class="fb"><p id="msg"></p><div class="row" style="margin:0"><button class="btn ghost" id="prev">← 이전 문제</button><button class="btn ghost hidden" id="redo">다시 풀기</button><button class="btn ghost" id="quit">그만하기</button><button class="btn hidden" id="next">다음 역 →</button></div></div>
   </section>
   <section id="end" class="hidden end"></section>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.4 · 2026.11.30</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.5 · 2026.11.30</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -704,7 +704,7 @@ function renderExamList(){
   const run=store.get(XKEY);
   $("exams").innerHTML=`<div class="nhead"><button class="btn ghost" data-xa="home">← 노선 선택</button></div>
   <p class="intro" style="margin:0 0 6px">실제 JLPT N5와 같은 구성(문자·어휘 21문항 20분 · 문법·독해 22문항 40분 · 청해 24문항 30분)으로 새로 만든 모의고사예요. 세 영역을 모두 풀면 결과와 문항별 해설을 보여 드려요.</p>
-  <p class="xnote">기출문제를 옮긴 것이 아니라 실제 형식에 맞춰 만든 연습 문제예요. 청해는 기기의 일본어 음성이 대본을 읽어 줘요. 실제 시험의 그림 대신 상황 설명을 글로 보여 줘요.</p>
+  <p class="xnote">기출문제를 옮긴 것이 아니라 실제 형식에 맞춰 만든 연습 문제예요. 청해는 남자·여자·안내 목소리로 녹음된 음성이 나와요. 회차마다 약 15%는 한 번 더 생각해야 하는 고난도 문항이에요. 실제 시험의 그림 대신 상황 설명을 글로 보여 줘요.</p>
   <div class="xlist">${EXAMS.map(ex=>{const r=store.get(XRES(ex.id));const going=run&&run.id===ex.id;
     return`<div class="xcard"><h3>${esc(ex.title)}</h3>
     <p>${r?`최근 결과 ${r.total}/180점 · ${r.pass?"합격권":"불합격권"} (${esc(r.date)})`:"아직 응시하지 않았어요"}</p>
@@ -844,7 +844,7 @@ function showResult(id){
   <div><span>청해</span><b>${r.s2}<small style="font-size:16px;color:var(--mute)"> / 60</small></b><span>기준점 19점</span></div></div>
   <div class="bars">${XSEC.map(k=>`<div><span>${secName[k]}</span><i style="--w:${r.sec[k].ok/r.sec[k].n*100}%"></i><em>${r.sec[k].ok}/${r.sec[k].n}</em></div>`).join("")}</div>
   <details><summary style="cursor:pointer;color:var(--mute);min-height:40px">문제 유형별 정답 수</summary><div class="bars">${r.parts.map(p=>`<div><span class="jp" style="font-size:13px">${esc(p.name)}</span><i style="--w:${p.ok/p.n*100}%"></i><em>${p.ok}/${p.n}</em></div>`).join("")}</div></details>
-  <p class="xnote">점수는 정답 비율로 환산한 추정치예요. 실제 JLPT는 문항 난이도를 반영해 점수를 매기기 때문에 결과가 다를 수 있어요.</p>
+  <p class="xnote">회차마다 약 15%(10문항)는 한 번 더 생각해야 하는 고난도 문항이에요. 해설에서 '고난도' 표시로 확인할 수 있어요. 점수는 정답 비율로 환산한 추정치예요. 실제 JLPT는 문항 난이도를 반영해 점수를 매기기 때문에 결과가 다를 수 있어요.</p>
   <div class="row"><button class="btn" data-xa="review" data-id="${id}">문항별 해설 보기</button><button class="btn ghost" data-xa="reviewbad" data-id="${id}">틀린 문제만 보기</button><button class="btn ghost" data-xa="list">모의고사 목록</button></div></div>`;
   window.scrollTo(0,0);
 }
@@ -858,7 +858,7 @@ function showReview(id,onlyBad){
       if(c.pi!==lastP){lastP=c.pi;html+=`<p class="xpart" style="margin-top:14px"><b>${esc(c.p.title)}</b>${esc(c.p.name)}</p>`;
         if(c.p.passage&&s.key!=="listen")html+=`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(c.p.passage))}</div></details>`}
       const lis=s.key==="listen";
-      html+=`<div class="rv ${ok?"":"wrong"}"><span class="no" style="display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:${ok?"var(--ok)":"var(--red)"};color:#fff;font-weight:800;margin-right:8px">${lis?`${c.pi+1}-${c.num}`:c.num}</span>
+      html+=`<div class="rv ${ok?"":"wrong"}"><span class="no" style="display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:${ok?"var(--ok)":"var(--red)"};color:#fff;font-weight:800;margin-right:8px">${lis?`${c.pi+1}-${c.num}`:c.num}</span>${q.hard?'<span class="tag" style="margin-left:4px">고난도</span>':""}
       ${q.passage?`<details class="psg"><summary>지문 보기</summary><div class="xpsg jp">${linkKanji(fmtJP(q.passage))}</div></details>`:""}
       ${lis?(q.ko?`<div class="sit">상황: ${esc(q.ko)}</div>`:""):`<span class="xstem">${linkKanji(fmtJP(q.s))}</span>`}
       ${lis?`<div class="scr jp">${q.lead?`<div><span>問</span><div>${linkKanji(fmtJP(q.lead))}</div></div>`:""}${q.sit?`<div><span>問</span><div>${linkKanji(fmtJP(q.sit))}</div></div>`:""}${(q.script||[]).map(([w,t])=>`<div><span>${w==="M"?"男":w==="F"?"女":""}</span><div>${linkKanji(fmtJP(t))}</div></div>`).join("")}${q.ask?`<div><span>問</span><div>${linkKanji(fmtJP(q.ask))}</div></div>`:""}</div>
