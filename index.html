@@ -265,7 +265,7 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
   </section>
   <section id="end" class="hidden end"></section>
   <div class="row hidden" id="topwrap" style="margin:28px 0 0"><button class="btn ghost" id="totop">↑ 맨 위로</button></div>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 1.9 · 2026.11.30</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.0 · 2026.12.13</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -716,9 +716,9 @@ function renderExamList(){
   const run2=store.get(XKEY);
   $("exams").innerHTML=`<div class="nhead"><button class="btn ghost" data-xa="home">← 노선 선택</button></div>
   <p class="intro" style="margin:0 0 6px">실제 JLPT N5와 같은 구성(문자·어휘 21문항 20분 · 문법·독해 22문항 40분 · 청해 24문항 30분)으로 새로 만든 모의고사예요. 세 영역을 모두 풀면 결과와 문항별 해설을 보여 드려요.</p>
-  <p class="xnote">기출문제를 옮긴 것이 아니라 실제 형식에 맞춰 만든 연습 문제예요. 청해는 남자·여자·안내 목소리로 녹음된 음성이 나와요. 회차마다 약 15%는 한 번 더 생각해야 하는 고난도 문항이에요. 실제 시험의 그림 대신 상황 설명을 글로 보여 줘요.</p>
+  <p class="xnote">기출문제를 옮긴 것이 아니라 실제 형식에 맞춰 만든 연습 문제예요. 청해는 남자·여자·안내 목소리로 녹음된 음성이 나와요. 1~3회는 약 15%, 4·5회는 약 20%가 한 번 더 생각해야 하는 고난도 문항이에요(4·5회는 전체 난이도가 조금 더 높아요). 실제 시험의 그림 대신 상황 설명을 글로 보여 줘요.</p>
   <div class="xlist">${EXAMS.map(ex=>{const r=store.get(XRES(ex.id));const old=r&&r.h!==ex.h;const going=run2&&run2.id===ex.id;
-    return`<div class="xcard"><h3>${esc(ex.title)}</h3>
+    return`<div class="xcard"><h3>${esc(ex.title)}${ex.id>=4?' <small style="font-size:13px;color:var(--red);font-weight:600">난이도 ↑</small>':""}</h3>${ex.id>=4&&!HASAUD[ex.id]?'<p style="font-size:13px;color:var(--mute)">청해는 녹음 준비 중이라 지금은 기기 음성으로 읽어 줘요.</p>':""}
     <p>${r?`최근 결과 ${r.total}/180점 · ${r.pass?"합격권":"불합격권"} (${esc(r.date)})`:"아직 응시하지 않았어요"}</p>${old?`<p style="color:var(--red);font-size:14px">문제가 새로 바뀌었어요. 다시 응시하면 새 문제의 해설을 볼 수 있어요.</p>`:""}
     ${going?`<p style="color:var(--red);font-weight:600">풀던 시험이 있어요 · ${esc(ex.sections[run2.si].name)}</p>`:""}
     <div class="row">${going?`<button class="btn" data-xa="resume" data-id="${ex.id}">이어서 풀기</button><button class="btn ghost" data-xa="start" data-id="${ex.id}">처음부터 다시</button>`:`<button class="btn" data-xa="start" data-id="${ex.id}">응시하기</button>`}${r&&!old?`<button class="btn ghost" data-xa="review" data-id="${ex.id}">결과·해설 보기</button>`:""}</div></div>`}).join("")}</div>`;
@@ -804,11 +804,13 @@ const xAudio=new Audio();xAudio.preload="auto";
 const MIXOPTS=[["solo","음악 잠시 멈춤 → 끝나면 다시 재생"],["ambient","음악과 같이 듣기"],["auto","기본 (음악이 멈춤)"]];
 function applyMix(){try{if(navigator.audioSession)navigator.audioSession.type=OPT.mix==="solo"?"transient-solo":OPT.mix==="ambient"?"ambient":"auto"}catch(e){}}
 if(!OPT.mix)OPT.mix="solo";applyMix();
+const HASAUD={1:1,2:1,3:1};
 const audioName=(id,pi,qi)=>`audio/e${id}-${pi}-${qi}.mp3`;
 function qPos(ex,si,i){const c=flatQs(ex,si)[i];return{pi:c.pi,qi:c.qi}}
 function stopAudio(){try{xAudio.pause();xAudio.ontimeupdate=null;xAudio.onended=null;xAudio.onerror=null}catch(e){}}
 function playFile(ex,si,i,q,tok){return new Promise(res=>{
   const {pi,qi}=qPos(ex,si,i);applyMix();stopAudio();
+  if(!HASAUD[ex.id]){playQ(q,tok).then(res);return}
   let fell=false;const fallback=()=>{if(fell)return;fell=true;stopAudio();playQ(q,tok).then(res)};
   xAudio.src=audioName(ex.id,pi,qi);
   xAudio.onended=()=>{capMark(-1);res()};xAudio.onerror=fallback;
