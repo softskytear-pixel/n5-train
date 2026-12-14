@@ -265,7 +265,7 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
   </section>
   <section id="end" class="hidden end"></section>
   <div class="row hidden" id="topwrap" style="margin:28px 0 0"><button class="btn ghost" id="totop">↑ 맨 위로</button></div>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.0 · 2026.12.13</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Kokoro-82M (Apache-2.0)로 생성. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.1 · 2026.12.13</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -804,7 +804,7 @@ const xAudio=new Audio();xAudio.preload="auto";
 const MIXOPTS=[["solo","음악 잠시 멈춤 → 끝나면 다시 재생"],["ambient","음악과 같이 듣기"],["auto","기본 (음악이 멈춤)"]];
 function applyMix(){try{if(navigator.audioSession)navigator.audioSession.type=OPT.mix==="solo"?"transient-solo":OPT.mix==="ambient"?"ambient":"auto"}catch(e){}}
 if(!OPT.mix)OPT.mix="solo";applyMix();
-const HASAUD={1:1,2:1,3:1};
+const HASAUD={1:1,2:1,3:1,4:1,5:1};
 const audioName=(id,pi,qi)=>`audio/e${id}-${pi}-${qi}.mp3`;
 function qPos(ex,si,i){const c=flatQs(ex,si)[i];return{pi:c.pi,qi:c.qi}}
 function stopAudio(){try{xAudio.pause();xAudio.ontimeupdate=null;xAudio.onended=null;xAudio.onerror=null}catch(e){}}
@@ -817,7 +817,7 @@ function playFile(ex,si,i,q,tok){return new Promise(res=>{
   xAudio.ontimeupdate=()=>{if(tok!==xSpeakTok){stopAudio();return res()}const t=xAudio.currentTime,c=q.cap||[];let k=-1;c.forEach((l,j)=>{if(t>=l.s)k=j});capMark(k)};
   const p=xAudio.play();if(p&&p.catch)p.catch(fallback);
 })}
-function capMark(k){document.querySelectorAll("#xcap div").forEach((d,j)=>d.classList.toggle("on",j===k))}
+function capMark(k){document.querySelectorAll("#xcap>div").forEach((d,j)=>d.classList.toggle("on",j===k))}
 function capHTML(q){const c=q.cap||[];if(!c.length)return"";return`<div class="scr jp" id="xcap">${c.map(l=>`<div><span>${l.w==="M"?"男":l.w==="F"||l.w==="R"?"女":""}</span><div>${fmtJP(l.t)}</div></div>`).join("")}</div>`}
 function xPlay(){
   const key="listen",pk=key+X.i,q=flatQs(X.ex,X.si)[X.i].q;
