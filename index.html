@@ -265,7 +265,7 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
   </section>
   <section id="end" class="hidden end"></section>
   <div class="row hidden" id="topwrap" style="margin:28px 0 0"><button class="btn ghost" id="totop">↑ 맨 위로</button></div>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.2 · 2026.12.14</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.3 · 2026.12.14</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <script>
 {
@@ -387,7 +387,7 @@ function toggles(){
 }
 function home(){
   const best=store.get("n5best")||{};
-  $("modes").innerHTML=MODES.map(m=>{const left=bagLeft(m);return`<button class="mode" data-m="${m.id}"><span class="g">${m.g}</span><h3>${m.t}</h3><p>${m.d} · ${m.n}${m.unit}</p><span class="best">${best[m.id]!=null?`최고 ${best[m.id]}/10 · `:""}${bagGet(m).lap}바퀴째 · 남은 문제 ${left}</span></button>`}).join("")+`<button class="mode dict-open" data-x="1"><span class="g">試</span><h3>실전 모의고사</h3><p>실제 N5 형식 · 문자·어휘 / 문법·독해 / 청해 · 3회분</p><span class="best">세 영역을 다 풀면 결과와 문항별 해설</span></button>`+`<button class="mode dict-open" data-d="1"><span class="g">典</span><h3>한자 사전</h3><p>N5 한자 ${KAN.length}자의 뜻·음훈·부수·획수·예시 단어</p><span class="best">검색, 획수순·부수별 정렬</span></button>`+`<button class="mode dict-open" data-n="1"><span class="g">✓</span><h3>오답 노트</h3><p>틀린 문제를 모아 다시 보기 · 외운 문제는 체크해서 빼기</p><span class="best">저장된 오답 ${wrongs().length}개</span></button>`+`<button class="mode dict-open" data-f="1"><span class="g">★</span><h3>즐겨찾기</h3><p>별표한 단어·한자·문법 모아 보기 · 즐겨찾기만 다시 풀기</p><span class="best">즐겨찾기 ${favs().length}개</span></button>`;
+  $("modes").innerHTML=MODES.map(m=>{const left=bagLeft(m);return`<button class="mode" data-m="${m.id}"><span class="g">${m.g}</span><h3>${m.t}</h3><p>${m.d} · ${m.n}${m.unit}</p><span class="best">${best[m.id]!=null?`최고 ${best[m.id]}/10 · `:""}${bagGet(m).lap}바퀴째 · 남은 문제 ${left}</span></button>`}).join("")+`<button class="mode dict-open" data-x="1"><span class="g">試</span><h3>실전 모의고사</h3><p>실제 N5 형식 · 문자·어휘 / 문법·독해 / 청해 · 5회분</p><span class="best">세 영역을 다 풀면 결과와 문항별 해설</span></button>`+`<button class="mode dict-open" data-d="1"><span class="g">典</span><h3>한자 사전</h3><p>N5 한자 ${KAN.length}자의 뜻·음훈·부수·획수·예시 단어</p><span class="best">검색, 획수순·부수별 정렬</span></button>`+`<button class="mode dict-open" data-n="1"><span class="g">✓</span><h3>오답 노트</h3><p>틀린 문제를 모아 다시 보기 · 외운 문제는 체크해서 빼기</p><span class="best">저장된 오답 ${wrongs().length}개</span></button>`+`<button class="mode dict-open" data-f="1"><span class="g">★</span><h3>즐겨찾기</h3><p>별표한 단어·한자·문법 모아 보기 · 즐겨찾기만 다시 풀기</p><span class="best">즐겨찾기 ${favs().length}개</span></button>`;
   show("home");setTrack(0,[]);$("sc").textContent=0;$("st").textContent=0;$("no").textContent="0/10";toggles();
 }
 let curView="";
