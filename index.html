@@ -272,6 +272,7 @@ body:not(.v-home) .hbar{display:none}
 .okchip{font:800 12px "Noto Sans KR";color:var(--ok);background:var(--okbg);border-radius:99px;padding:3px 9px}
 .ticket{background:var(--card);border:2px dashed #d9b8ad;border-radius:18px;padding:14px 16px;display:grid;gap:12px;margin-bottom:12px}
 .ticket .th{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ticket .th span{font-size:13px;color:var(--mute)}
+.tscope{display:grid;gap:8px}.tscope div{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}.tscope .tl{font-weight:600}.tscope .tn{color:var(--mute);font-size:13px;min-width:5.5em;text-align:right}.tscope .tn b{color:var(--ink)}.tscope .bar{display:block}
 .tlanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
 .tlanes div{display:grid;gap:6px;justify-items:center;font-size:13px;font-weight:600}.tlanes div.out{color:var(--mute)}
 .dots{display:flex;gap:4px}.dots i{display:block;width:12px;height:12px;border-radius:50%;background:var(--red)}.dots i.off{background:transparent;border:2px solid #d9b8ad}
@@ -349,7 +350,7 @@ body.v-play .foot,body.v-play #topwrap,body.v-examrun .foot,body.v-examrun #topw
 .trec .g{flex:0 0 52px;height:52px;border-radius:14px;background:var(--pink);color:var(--redd);display:grid;place-items:center;font:900 26px "Zen Maru Gothic",sans-serif}
 .trec small{display:block;color:var(--redd);font-weight:800;font-size:13px}.trec b{font-size:18px}
 .tplan{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
-.tplan .r{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.tplan .r{display:flex;justify-content:space-between;gap:10px;font-size:15px}.tplan .r b{white-space:nowrap}
 .tplan.dark{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-top:12px}
 .tplan.dark .r span{opacity:.85}
 .passtag{font:800 12px "Noto Sans KR";background:#ffd76a;color:#1d1a16;border-radius:6px;padding:3px 8px;letter-spacing:.04em}
@@ -425,7 +426,7 @@ body.v-play .foot,body.v-play #topwrap,body.v-examrun .foot,body.v-examrun #topw
   </section>
   <section id="end" class="hidden end"></section>
   <div class="row hidden" id="topwrap" style="margin:28px 0 0"><button class="btn ghost" id="totop">↑ 맨 위로</button></div>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.9 · 2026.12.16</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 3.0 · 2026.12.16</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <nav class="tabbar" id="tabbar" aria-label="메뉴">
 <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="3"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>학습</button>
@@ -532,6 +533,11 @@ const OPT=Object.assign({ko:true,furi:true},store.get("n5opt")||{});
 const PAY=Object.assign({enabled:false,launchSale:false,listPrice:"12,900원",salePrice:"9,900원",saleLabel:"출시 기념 할인",saleUntil:"",fullId:"n5_full_access",launchId:"n5_full_access_launch",storePrice:{}},window.N5PAY||{});
 if(/[?&]paytest=1/.test(location.search))PAY.enabled=true;
 const FREE_LANES=new Set(["voc","kanji","kan","gram"]),FREE_ROUNDS=2,FREE_SO=3;
+/* 무료 범위: 각 노선의 앞에서부터 이만큼은 무제한으로 풀 수 있어요. pay.json에 "freeScope": {"voc":150,...} 로 바꿀 수 있어요. */
+const FREE_SCOPE_DEF={voc:150,kanji:30,kan:120,gram:30};
+const scopeOf=id=>{const v=(PAY.freeScope||{})[id];return Number.isInteger(v)&&v>0?v:FREE_SCOPE_DEF[id]};
+function laneN(m){return m&&!m.virtual&&PAY.enabled&&!isPro()&&FREE_LANES.has(m.id)?Math.min(m.n,scopeOf(m.id)):m.n}
+const scoped=m=>laneN(m)<m.n;
 const isPro=()=>!PAY.enabled||store.get("n5pro")===true;
 const saleOn=()=>PAY.launchSale&&(!PAY.saleUntil||new Date()<=new Date(PAY.saleUntil+"T23:59:59"));
 const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
@@ -544,7 +550,7 @@ function priceHTML(){
   const p=PAY.storePrice[saleOn()?PAY.launchId:PAY.fullId];
   return saleOn()?`<s>${esc(PAY.storePrice[PAY.fullId]||PAY.listPrice)}</s> <b>${esc(p||PAY.salePrice)}</b> <span class="salebadge">${esc(PAY.saleLabel)}${PAY.saleUntil?` · ${esc(PAY.saleUntil.replace(/-/g,"."))}까지`:""}</span>`:`<b>${esc(p||PAY.listPrice)}</b>`;
 }
-const PAYWHY={lane:"오늘 무료로 달릴 수 있는 2판을 모두 달렸어요. 내일 다시 2판이 열려요.",exam:"모의고사 1~5회 전 영역은 전체 이용권으로 풀 수 있어요.",review:"오답·즐겨찾기로 다시 풀기는 전체 이용권 기능이에요.",tr:"해설 한글 번역은 전체 이용권 기능이에요.",pop:"한자 팝업의 획순·예시 단어 무제한과 N5 외 한자 상세는 전체 이용권 기능이에요.",home:""};
+const PAYWHY={lane:"무료로는 각 노선의 앞부분을 무제한으로 연습할 수 있어요. N5 시험 범위 전체는 전체 이용권으로 풀 수 있어요.",exam:"모의고사 1~5회 전 영역은 전체 이용권으로 풀 수 있어요.",review:"오답·즐겨찾기로 다시 풀기는 전체 이용권 기능이에요.",tr:"해설 한글 번역은 전체 이용권 기능이에요.",pop:"한자 팝업의 획순·예시 단어 무제한과 N5 외 한자 상세는 전체 이용권 기능이에요.",home:""};
 function openPaywall(why){
   let w=$("paywall");if(!w){w=document.createElement("div");w.id="paywall";w.className="pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","전체 이용권");document.body.appendChild(w)}
   w.classList.remove("hidden");
@@ -553,7 +559,7 @@ function openPaywall(why){
   <h3 style="font:900 24px/1.3 'Zen Maru Gothic';margin:4px 0 6px">한 번 구매로 합격까지</h3>
   <p class="payprice">${priceHTML()}</p>
   <table class="cmp"><thead><tr><th scope="col" style="width:44%">기능</th><th scope="col" style="width:24%">무료</th><th scope="col" style="width:32%">전체 이용권</th></tr></thead><tbody>
-  <tr><th scope="row">단어·한자·읽기·문법</th><td>하루 ${FREE_ROUNDS}판씩</td><td>무제한</td></tr>
+  <tr><th scope="row">노선 문제 범위<br><small style="font-weight:400;color:var(--mute)">무료 범위는 횟수 제한 없음</small></th><td>단어 ${scopeOf("voc")}<br>한자 ${scopeOf("kanji")}<br>읽기 ${scopeOf("kan")}<br>문법 ${scopeOf("gram")}</td><td>단어 729<br>한자 103<br>읽기 558<br>문법 108</td></tr>
   <tr><th scope="row">실전 모의고사</th><td>체험 2개</td><td>5회 전 영역</td></tr>
   <tr><th scope="row">청해 녹음</th><td>3문항</td><td>120문항</td></tr>
   <tr><th scope="row">해설 한글 번역</th><td>–</td><td>포함</td></tr>
@@ -603,14 +609,14 @@ function gatePop(extra){gateKanji($("kpbody"),curC)}
 /* 출제 방식: 노선마다 문제 전체를 섞은 목록(가방)에서 차례로 꺼내요.
    한 바퀴 동안 같은 문제는 다시 나오지 않고, 다 나오면 새로 섞어 다음 바퀴를 시작해요.
    바퀴가 바뀌는 판에서도 같은 판 안에서는 겹치지 않아요. */
-const bagGet=m=>{const v=store.get("n5bag3_"+m.id);if(v&&Array.isArray(v.left)&&typeof v.lap==="number"){const left=v.left.filter(i=>Number.isInteger(i)&&i>=0&&i<m.n);return{left:[...new Set(left)],lap:v.lap}}return{left:shuf([...Array(m.n).keys()]),lap:1}};
+const bagGet=m=>{const N=laneN(m),v=store.get("n5bag3_"+m.id);if(v&&Array.isArray(v.left)&&typeof v.lap==="number"){const left=v.left.filter(i=>Number.isInteger(i)&&i>=0&&i<N);if(Number.isInteger(v.n)&&v.n<N)left.push(...shuf([...Array(N-v.n).keys()].map(x=>x+v.n)));if(left.length||N===m.n)return{left:[...new Set(left)],lap:v.lap,n:N};return{left:shuf([...Array(N).keys()]),lap:v.lap+1}}return{left:shuf([...Array(N).keys()]),lap:1}};
 function bagLeft(m){return bagGet(m).left.length}
 function draw(m,count,fixed){
   const bag=bagGet(m),out=[],skip=new Set(fixed);
   bag.left=bag.left.filter(i=>!skip.has(i));
   while(out.length<count){
     if(!bag.left.length){
-      const all=[...Array(m.n).keys()],used=i=>skip.has(i)||out.includes(i);
+      const all=[...Array(laneN(m)).keys()],used=i=>skip.has(i)||out.includes(i);
       const fresh=shuf(all.filter(i=>!used(i)));
       if(!fresh.length)break;
       bag.left=[...fresh,...shuf(all.filter(used))];bag.lap++;
@@ -620,7 +626,7 @@ function draw(m,count,fixed){
     }
     out.push(bag.left.shift());
   }
-  store.set("n5bag3_"+m.id,bag);return out;
+  bag.n=laneN(m);store.set("n5bag3_"+m.id,bag);return out;
 }
 function markWrong(){}
 
@@ -637,10 +643,10 @@ function logRound(){const l=studyLog(),k=todayKey();l[k]=(l[k]||0)+1;const ks=Ob
 function streak(){const l=studyLog();let d=new Date(),n=0;const key=x=>`${x.getFullYear()}-${x.getMonth()+1}-${x.getDate()}`;if(!l[key(d)])d.setDate(d.getDate()-1);while(l[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
 const GOAL=3;
 function laneCard(m,best){
-  const left=bagLeft(m),lap=bagGet(m).lap,lim=PAY.enabled&&!isPro()&&FREE_LANES.has(m.id),fl=lim?lanesLeft(m.id):0;
-  const chip=lim?(fl?`<span class="lchip">무료 ${fl}/${FREE_ROUNDS}</span>`:`<span class="lchip">${LOCKSVG.replace("margin-right:4px","margin-right:0")}0/${FREE_ROUNDS} · 내일</span>`):"";
-  const meta=lim&&!fl?"오늘 무료 판을 다 썼어요":`${m.n}${m.unit} · ${lap>1?lap+"바퀴째 · ":""}남은 ${left}${best[m.id]!=null?` · 최고 ${best[m.id]}`:""}`;
-  return`<button class="lane${lim&&!fl?" out":""}" data-m="${m.id}" aria-label="${esc(m.t)}${lim?(fl?`, 오늘 무료 ${fl}판 남음`:", 오늘 무료 판을 다 씀"):""}"><span class="lt"><span class="g">${m.g}</span>${chip}</span><b>${m.t}</b><small>${meta}</small></button>`;
+  const left=bagLeft(m),lap=bagGet(m).lap,lim=scoped(m),N=laneN(m);
+  const chip=lim?`<span class="lchip">무료 ${N}/${m.n}</span>`:"";
+  const meta=`${lim?`무료 범위 ${N}${m.unit}`:`${m.n}${m.unit}`} · ${lap>1?lap+"바퀴째 · ":""}남은 ${left}${best[m.id]!=null?` · 최고 ${best[m.id]}`:""}`;
+  return`<button class="lane" data-m="${m.id}" aria-label="${esc(m.t)}${lim?`, 무료 범위 ${N}${m.unit} (전체 ${m.n}${m.unit})`:""}"><span class="lt"><span class="g">${m.g}</span>${chip}</span><b>${m.t}</b><small>${meta}</small></button>`;
 }
 function home(){
   const best=store.get("n5best")||{},M=id=>MODES.find(m=>m.id===id),free=PAY.enabled&&!isPro();
@@ -649,12 +655,12 @@ function home(){
   $("hpay").innerHTML=!PAY.enabled?"":isPro()?'<span class="pchip pass">PASS 이용 중</span>':'<button class="pchip" data-pay="home">무료 이용 중 ›</button>';
   let h="";
   if(free){
-    h+=`<div class="ticket"><div class="th"><b>오늘의 무료 승차권</b><span>자정에 다시 충전</span></div><div class="tlanes">${LANE_N5.map(id=>{const n=lanesLeft(id);return`<div class="${n?"":"out"}"><span>${SHORT[id]}</span><span class="dots" aria-label="${n}판 남음">${Array.from({length:FREE_ROUNDS},(_,i)=>`<i class="${i<n?"":"off"}"></i>`).join("")}</span></div>`}).join("")}</div><div class="tfoot"><span>전체 이용권이면 모두 무제한</span><button class="linkb" data-pay="home">이용권 보기 ›</button></div></div>`;
+    h+=`<div class="ticket"><div class="th"><b>무료 이용 범위</b><span>범위 안에서는 무제한</span></div><div class="tscope">${LANE_N5.map(id=>{const m=M(id),N=Math.min(m.n,scopeOf(id));return`<div><span class="tl">${SHORT[id]}</span><span class="bar" aria-hidden="true"><i style="width:${Math.round(N/m.n*100)}%"></i></span><span class="tn"><b>${N}</b> / ${m.n}</span></div>`}).join("")}</div><div class="tfoot"><span>N5 시험 범위 전체는 전체 이용권</span><button class="linkb" data-pay="lane">이용권 보기 ›</button></div></div>`;
   }else{
     h+=`<div class="goal"><div class="th"><b>오늘의 목표</b><span>${GOAL}판 중 ${Math.min(today,GOAL)}판${today>GOAL?` (+${today-GOAL})`:""}</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${Math.min(today,GOAL)}"><i style="width:${Math.min(100,today/GOAL*100)}%"></i></div>${today>=GOAL?'<p class="dnote" style="margin:0">오늘 목표 달성! 내일도 같은 시간에 만나요.</p>':""}</div>`;
   }
   const last=M(store.get("n5last"))||M(store.get("n5rec"));
-  if(last){const fresh=!store.get("n5last"),lim=free&&FREE_LANES.has(last.id)&&!lanesLeft(last.id);
+  if(last){const fresh=!store.get("n5last"),lim=false;
     h+=`<button class="cont" data-m="${last.id}"><span class="g">${last.g}</span><span class="ct"><small>${fresh?"추천 첫 노선":"이어서 하기"}</small><b>${last.t} · ${bagGet(last).lap}바퀴째</b>${lim?'<small>오늘 무료 판을 다 썼어요</small>':""}</span><span class="go">${lim?"PASS":"출발"}</span></button>`}
   h+=`<h2 class="hsec">N5 노선</h2><div class="lanes">${LANE_N5.map(id=>laneCard(M(id),best)).join("")}</div>`;
   h+=`<h2 class="hsec">가나 노선${PAY.enabled&&!isPro()?' <span class="okchip">늘 무료</span>':""}</h2><div class="lanes k3">${LANE_KANA.map(id=>{const m=M(id);return`<button class="lane" data-m="${m.id}"><span class="g">${m.g}</span><b>${m.t}</b><small>${m.n}${m.unit}${best[m.id]!=null?` · 최고 ${best[m.id]}`:""}</small></button>`}).join("")}</div>`;
@@ -674,7 +680,7 @@ function setTrack(n,res,len=10){
   $("train").style.left=`${n/len*100}%`;
 }
 function start(mid,queue){
-  if(!isPro()){if(mid==="notes"||mid==="favs"){openPaywall("review");return}if(FREE_LANES.has(mid)){if(lanesLeft(mid)<=0){openPaywall("lane");return}useLane(mid)}}
+  if(!isPro()){if(mid==="notes"||mid==="favs"){openPaywall("review");return}}
   const m=mid==="notes"?NOTEMODE:mid==="favs"?FAVMODE:MODES.find(x=>x.id===mid);
   const qs=(queue||[]).slice(0,10);
   if(m.n)for(const i of draw(m,10-qs.length,qs.map(q=>q.idx))){const q=m.make(m.item(i));q.idx=i;qs.push(q)}
@@ -740,7 +746,9 @@ function finish(){
   ${!S.m.virtual&&prev!=null&&S.score>prev?`<p style="color:var(--red);font-weight:600">최고 기록 갱신! (이전 ${prev}/10)</p>`:""}
   ${S.wrong.length?`<ul class="review">${S.wrong.map(w=>`<li><span class="w jp">${linkKanji(shown(w))}</span><span class="a">${esc(w.blank?plain(w.a):w.a)}${w.after?" · "+esc(w.after):""}</span><span class="y">${esc(w.blank?plain(w.yours):w.yours)}</span>${w.blank?`<span style="color:var(--mute);font-size:14px">${esc(w.sub)}</span>`:""}</li>`).join("")}</ul>`:""}
   <div class="row">${S.wrong.length?`<button class="btn" id="retry">${S.m.virtual?"이번에 틀린 것만 다시":"틀린 문제 다시 + 새 문제"}</button>`:""}<button class="btn ${S.wrong.length?"ghost":""}" id="again">${S.m.id==="notes"?"오답 다시 풀기":S.m.id==="favs"?"즐겨찾기 다시 풀기":"다음 10문제"}</button>${S.m.id==="notes"?`<button class="btn ghost" id="tonotes">오답 노트 보기</button>`:S.m.id==="favs"?`<button class="btn ghost" id="tofavs">즐겨찾기 보기</button>`:""}<button class="btn ghost" id="menu">노선 선택</button></div>`;
-  show("end");$("no").textContent=`${N}/${N}`;remindAsk();
+  show("end");$("no").textContent=`${N}/${N}`;
+  if(scoped(S.m))$("end").insertAdjacentHTML("beforeend",`<div class="remask"><p><b>무료 범위 ${laneN(S.m)}${S.m.unit}에서 나온 문제예요</b><br><span style="color:var(--mute);font-size:14px">${esc(S.m.t)} 전체 ${S.m.n}${S.m.unit}는 전체 이용권으로 풀 수 있어요. 무료 범위는 계속 무제한이에요.</span></p><div class="row"><button class="btn ghost" data-pay="lane">전체 범위 보기</button></div></div>`);
+  remindAsk();
 }
 let jaVoice=null;
 function loadVoice(){try{jaVoice=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
@@ -1022,9 +1030,9 @@ function renderTut(){
   else if(tutStep===1){const o=TUT_OPTS[tutSel];const m=o&&MODES.find(x=>x.id===o.id);
     b=`${top}<h2>가나를 읽을 수 있나요?</h2><p class="lead">답에 맞춰 첫 노선을 골라 드릴게요. 나중에 언제든 바꿀 수 있어요.</p>${TUT_OPTS.map((o,i)=>`<button class="tchoice" data-t="pick" data-i="${i}" aria-pressed="${i===tutSel}"><b>${o.t}</b><span>${o.s}</span></button>`).join("")}${m?`<div class="trec"><span class="g">${m.g}</span><div><small>추천 첫 노선</small><b>${m.t}</b></div></div>`:""}<div style="flex:1"></div>${dots}<button class="btn" data-t="next"${tutSel<0?" disabled":""}>다음</button>`}
   else{const o=TUT_OPTS[Math.max(0,tutSel)],m=MODES.find(x=>x.id===o.id);
-    b=`${top}${PAY.enabled?`<h2>매일 무료로<br>달릴 수 있어요</h2><p class="lead">자정마다 무료 승차권이 충전돼요.</p>
-    <div class="tplan"><div class="r"><b style="font-size:17px">무료</b><span class="okchip">지금 바로</span></div><div class="r"><span>단어·한자·읽기·문법 노선</span><b>하루 ${FREE_ROUNDS}판</b></div><div class="r"><span>가나 노선 · 한자 뜻·읽기</span><b>늘 무료</b></div><div class="r"><span>한자 획순</span><b>하루 ${FREE_SO}자</b></div><div class="r"><span>모의고사</span><b>체험 2개</b></div></div>
-    <div class="tplan dark"><div class="r"><b style="font-size:17px">전체 이용권</b><span class="passtag">PASS</span></div><div class="r"><span>모든 노선 무제한 · 모의고사 5회 전 영역 · 해설 한글 번역 · 한자 획순·예시 단어</span></div><div class="r" style="border-top:1px dashed currentColor;padding-top:10px"><span>한 번 결제 · 구독 아님 · 광고 없음</span><b>${priceHTML()}</b></div></div>`
+    b=`${top}${PAY.enabled?`<h2>무료로도<br>마음껏 달려요</h2><p class="lead">각 노선의 앞부분은 횟수 제한 없이 무료예요.</p>
+    <div class="tplan"><div class="r"><b style="font-size:17px">무료</b><span class="okchip">지금 바로</span></div><div class="r"><span>단어 ${scopeOf("voc")} · 한자 ${scopeOf("kanji")} · 읽기 ${scopeOf("kan")} · 문법 ${scopeOf("gram")}</span><b>무제한</b></div><div class="r"><span>가나 노선 · 한자 뜻·읽기</span><b>늘 무료</b></div><div class="r"><span>한자 획순</span><b>하루 ${FREE_SO}자</b></div><div class="r"><span>모의고사</span><b>체험 2개</b></div></div>
+    <div class="tplan dark"><div class="r"><b style="font-size:17px">전체 이용권</b><span class="passtag">PASS</span></div><div class="r"><span>N5 시험 범위 전체 · 모의고사 5회 전 영역 · 해설 한글 번역 · 한자 획순·예시 단어</span></div><div class="r" style="border-top:1px dashed currentColor;padding-top:10px"><span>한 번 결제 · 구독 아님 · 광고 없음</span><b>${priceHTML()}</b></div></div>`
     :`<h2>틀린 문제는<br>자동으로 모여요</h2><p class="lead">복습은 앱이 챙길게요.</p><div class="tfeat"><span class="g">✓</span><div><b>오답 노트</b><p>틀린 문제가 저장되고, 외운 건 체크해서 빼요.</p></div></div><div class="tfeat"><span class="g">★</span><div><b>즐겨찾기</b><p>문제 카드의 별을 누르면 모아서 다시 풀 수 있어요.</p></div></div>`}
     <div style="flex:1"></div>${dots}<button class="btn" data-t="go">${esc(m.t)} 노선으로 출발</button>${PAY.enabled?`<button class="skip" data-t="pay" style="align-self:center;color:var(--redd);margin-top:6px">이용권 자세히 보기</button>`:""}`}
   $("tut").innerHTML=`<div class="tin">${b}</div>`;

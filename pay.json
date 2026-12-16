@@ -1,5 +1,11 @@
 {
   "launchSale": false,
   "saleUntil": "",
-  "saleLabel": "출시 기념 할인"
+  "saleLabel": "출시 기념 할인",
+  "freeScope": {
+    "voc": 150,
+    "kanji": 30,
+    "kan": 120,
+    "gram": 30
+  }
 }
