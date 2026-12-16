@@ -104,7 +104,7 @@ rt{font:600 .42em/1 "Zen Maru Gothic",sans-serif;color:var(--mute)}
 .dnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .dnote{font-size:13px;color:var(--mute);margin:12px 0 0}
 .dict-open{grid-column:1/-1;border-style:dashed}
-@media(max-width:700px){.dwrap{grid-template-columns:minmax(0,1fr)}.dcard{position:static;order:-1}}
+
 .nhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .chip{font:600 14px "Noto Sans KR";min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -213,6 +213,49 @@ details.psg summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:3
 @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .card.anim{animation:pop .3s ease}
 
+
+/* ===== v2.9 ===== */
+html{touch-action:manipulation}
+#paywall{z-index:45}
+@media(min-width:1024px){
+ body:not(.v-play):not(.v-examrun):not(.v-end) main,body:not(.v-play):not(.v-examrun):not(.v-end) .top,body:not(.v-play):not(.v-examrun):not(.v-end) .track,.hbar{max-width:1120px}
+ body.v-dict main,body.v-dict .top{max-width:1280px}
+}
+@media(max-width:700px),(hover:none){.lane.dupe,.hsec .dupe{display:none}body.tabs #dback,body.tabs #nback,body.tabs #fback{display:none}}
+/* 한자 사전 */
+.dview{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.dview button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;font:600 14px "Noto Sans KR";color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.dview button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dview button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.dview svg{width:18px;height:18px}
+.dwrap{grid-template-columns:minmax(0,1fr) minmax(320px,44%);gap:20px}
+.dcard{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+#dict[data-view=list] .dwrap{display:block;max-width:760px;margin:0 auto}
+#dict[data-view=list] .dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#dict[data-view=list] #dpane{display:none}
+.kitem{display:grid;gap:0}
+.krow{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:64px}
+.krow .c{font:600 36px/1 "Klee One",serif;text-align:center}
+.krow b{display:block;font-size:16px}.krow small{display:block;color:var(--mute);font-size:13px}
+.krow .chev{transition:transform .2s;color:var(--mute)}
+.krow[aria-expanded=true]{border-color:var(--red);background:var(--pink);border-radius:14px 14px 0 0}
+.krow[aria-expanded=true] .chev{transform:rotate(180deg)}
+.krow:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.kslot .dcard{position:relative;max-height:none;overflow:visible;border-radius:0 0 18px 18px;border-top:0;box-shadow:none;margin-bottom:6px}
+.sofree{font:600 12px "Noto Sans KR";color:var(--redd);background:var(--pink);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+@media(max-width:699px){
+ #dict[data-view=split] .dwrap{grid-template-columns:68px minmax(0,1fr);gap:10px}
+ #dict[data-view=split] .dside{position:sticky;top:8px;max-height:calc(100dvh - 16px - 76px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px}
+ #dict[data-view=split] .dside::-webkit-scrollbar{display:none}
+ #dict[data-view=split] .dgrid{grid-template-columns:minmax(0,1fr);gap:6px}
+ #dict[data-view=split] .kt{font-size:28px;border-radius:10px}
+ #dict[data-view=split] #dcount{display:none}
+ #dict[data-view=split] .dcard{position:relative;max-height:none;overflow:visible;padding:16px 14px;border-radius:18px}
+ #dict[data-view=split] .dbig{font-size:88px}
+ .dnav .btn{flex:1;padding:0 10px;font-size:14px}
+ .dhead{gap:8px}.dhead input{flex:1 1 100%}.dhead select{flex:1 1 auto;padding:0 10px}.dview button{padding:0 12px}.dview .vl{display:none}
+}
+@media(min-width:700px){.dside{min-width:0}}
 /* ===== v2.5 화면 개편 ===== */
 #modes{display:block}.lmode .stat,.lmode .track{display:none}.lmode header{padding-bottom:14px}
 .hbar{max-width:880px;margin:10px auto 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -255,7 +298,7 @@ body:not(.v-home) .hbar{display:none}
 /* 하단 탭 */
 .tabbar{display:none}
 @media(max-width:700px),(hover:none){
- .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
  body.tabs main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  body:not(.tabs) .tabbar{display:none}
 }
@@ -350,8 +393,8 @@ body.v-play .foot,body.v-play #topwrap,body.v-examrun .foot,body.v-examrun #topw
     <div class="modes" id="modes"></div>
   </section>
   <section id="dict" class="hidden">
-    <div class="dhead"><button class="btn ghost" id="dback">← 노선 선택</button><input id="dq" type="search" placeholder="한자·뜻·읽기로 찾기 (예: 날, ひ, ニチ, 言)" aria-label="한자 검색"><select id="dsort" aria-label="정렬"><option value="0">학습 순서</option><option value="1">획수 순</option><option value="2">부수별</option></select><button class="fchip" id="dfav" aria-pressed="false">★ 즐겨찾기만</button></div>
-    <div class="dwrap"><div><div class="dgrid" id="dgrid"></div><p class="dnote" id="dcount"></p></div><article class="dcard" id="dcard" aria-live="polite"></article></div>
+    <div class="dhead"><button class="btn ghost" id="dback">← 노선 선택</button><input id="dq" type="search" placeholder="한자·뜻·읽기로 찾기 (예: 날, ひ, ニチ, 言)" aria-label="한자 검색"><select id="dsort" aria-label="정렬"><option value="0">학습 순서</option><option value="1">획수 순</option><option value="2">부수별</option></select><button class="fchip" id="dfav" aria-pressed="false">★ 즐겨찾기만</button><div class="dview" id="dview" role="group" aria-label="보기 방식"><button data-v="split" aria-pressed="true" aria-label="나란히 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span class="vl">나란히</span></button><button data-v="list" aria-pressed="false" aria-label="목록 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="vl">목록</span></button></div></div>
+    <div class="dwrap"><div class="dside"><div class="dgrid" id="dgrid"></div><p class="dnote" id="dcount"></p></div><div id="dpane"><article class="dcard" id="dcard" aria-live="polite"></article></div></div>
   </section>
   <section id="exams" class="hidden"></section>
   <section id="examrun" class="hidden"></section>
@@ -382,13 +425,14 @@ body.v-play .foot,body.v-play #topwrap,body.v-examrun .foot,body.v-examrun #topw
   </section>
   <section id="end" class="hidden end"></section>
   <div class="row hidden" id="topwrap" style="margin:28px 0 0"><button class="btn ghost" id="totop">↑ 맨 위로</button></div>
-  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.8 · 2026.12.15</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
+  <p class="foot"><b id="appver" style="color:var(--ink)">버전 2.9 · 2026.12.16</b><br>단어·한자는 JLPT N5 범위의 일반적인 학습 목록을 바탕으로 구성했어요(JLPT는 공식 목록을 공개하지 않아요). 발음은 기기의 일본어 음성으로 재생돼요. 모의고사 청해 음성: Google Gemini 음성 생성으로 녹음. 한자 음독·훈독: KANJIDIC2 (EDRDG, CC BY-SA 4.0). 획순 데이터: <a href="https://kanjivg.tagaini.net" style="color:inherit">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0).</p>
 </main>
 <nav class="tabbar" id="tabbar" aria-label="메뉴">
 <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="3"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>학습</button>
 <button data-tab="exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>모의고사</button>
 <button data-tab="dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>한자 사전</button>
-<button data-tab="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg>오답 노트</button>
+<button data-tab="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>오답 노트</button>
+<button data-tab="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>즐겨찾기</button>
 </nav>
 <div class="pop sheet hidden" id="setsheet" role="dialog" aria-modal="true" aria-label="설정"><div class="popin"><div class="popbar"><b>설정</b><button class="kpclose" id="setclose">닫기 ✕</button></div><div class="sb">
 <div class="sgrp"><h4>문제 표시</h4><div class="toggles" data-tg></div><p class="dnote" style="margin:0">한글 해석은 문법 노선에서 정답을 고르기 전까지 흐리게 가려져요.</p></div>
@@ -513,9 +557,10 @@ function openPaywall(why){
   <tr><th scope="row">실전 모의고사</th><td>체험 2개</td><td>5회 전 영역</td></tr>
   <tr><th scope="row">청해 녹음</th><td>3문항</td><td>120문항</td></tr>
   <tr><th scope="row">해설 한글 번역</th><td>–</td><td>포함</td></tr>
-  <tr><th scope="row">한자 팝업 획순·예시</th><td>하루 ${FREE_SO}번</td><td>무제한</td></tr>
+  <tr><th scope="row">한자 획순 (사전·문제 속)</th><td>하루 ${FREE_SO}자</td><td>무제한</td></tr>
+  <tr><th scope="row">한자 예시 단어·발음</th><td>–</td><td>포함</td></tr>
   <tr><th scope="row">오답·즐겨찾기 다시 풀기</th><td>보기만</td><td>포함</td></tr>
-  <tr><th scope="row">가나 노선 · 한자 사전</th><td style="color:var(--ok);font-weight:800">늘 무료</td><td>늘 무료</td></tr></tbody></table>
+  <tr><th scope="row">가나 노선 · 한자 뜻·읽기</th><td style="color:var(--ok);font-weight:800">늘 무료</td><td>늘 무료</td></tr></tbody></table>
   <p class="xnote" style="margin:4px 0 14px">구독이 아니라 한 번만 결제해요. 광고도 없어요.</p>
   <div class="row" style="margin:0;flex-direction:column;align-items:stretch"><button class="btn" data-pay="buy" style="min-height:52px;font-size:17px">전체 이용권 구매</button><button class="btn ghost" data-pay="restore">이미 샀어요 · 구매 복원</button></div>
   <p class="xnote" id="paymsg" style="margin-top:10px;text-align:center"></p></div></div>`;
@@ -543,12 +588,18 @@ document.addEventListener("click",e=>{const w=$("paywall");if(w&&e.target===w)cl
 /* 앱이 가격·할인 설정을 받아 오면 화면을 다시 그려요 */
 window.N5PayUpdate=o=>{Object.assign(PAY,o||{});try{if(!$("home").classList.contains("hidden"))home();if(!$("exams").classList.contains("hidden")&&EXAMS)renderExamList()}catch(e){}};
 window.N5SetPro=v=>setPro(v);
-function gatePop(extra){
-  if(isPro())return;const b=$("kpbody");
-  if(extra){b.querySelectorAll(".dl,.so").forEach(e=>e.remove());const n=b.querySelector(".dnote");if(n)n.textContent="N5 시험 범위 밖의 한자예요. 전체 이용권으로 음독·훈독, 획순, 자주 쓰는 예시 단어를 볼 수 있어요.";(n||b).insertAdjacentHTML("afterend",lockHTML("N5 외 한자 상세는 전체 이용권에서 볼 수 있어요"));return}
-  const ex=b.querySelector(".ex");if(ex)ex.outerHTML=lockHTML("예시 단어는 전체 이용권에서 볼 수 있어요");
-  const u=dayUse();if(u.so>=FREE_SO){const so=b.querySelector(".so");if(so)so.outerHTML=lockHTML(`오늘 무료 획순 ${FREE_SO}번을 모두 봤어요`)}else{u.so++;store.set("n5day",u)}
+/* 한자 잠금 규칙(사전·문제 속 팝업 공통): 뜻·음독·훈독·부수는 늘 무료.
+   획순 애니메이션은 하루 3자까지 무료(같은 한자는 다시 봐도 1자), 예시 단어는 전체 이용권. */
+function soAllow(c){const u=dayUse();const ks=Array.isArray(u.sok)?u.sok:[];if(ks.includes(c))return ks.length;if(ks.length>=FREE_SO)return 0;ks.push(c);u.sok=ks;store.set("n5day",u);return ks.length}
+function gateKanji(b,c){
+  if(isPro()||!b)return;
+  const ex=b.querySelector(".ex");if(ex)ex.outerHTML=lockHTML("예시 단어와 발음 듣기는 전체 이용권에서 볼 수 있어요");
+  const so=b.querySelector(".so");if(!so)return;
+  const n=soAllow(c);
+  if(!n)so.outerHTML=`<div class="so"><h4>획순</h4>${lockHTML(`오늘 무료 획순 ${FREE_SO}자를 모두 봤어요. 내일 다시 열리고, 전체 이용권이면 무제한이에요.`)}</div>`;
+  else{const h=so.querySelector("h4");if(h)h.insertAdjacentHTML("beforeend",`<span class="sofree">오늘 무료 ${n}/${FREE_SO}자</span>`)}
 }
+function gatePop(extra){gateKanji($("kpbody"),curC)}
 /* 출제 방식: 노선마다 문제 전체를 섞은 목록(가방)에서 차례로 꺼내요.
    한 바퀴 동안 같은 문제는 다시 나오지 않고, 다 나오면 새로 섞어 다음 바퀴를 시작해요.
    바퀴가 바뀌는 판에서도 같은 판 안에서는 겹치지 않아요. */
@@ -607,17 +658,17 @@ function home(){
     h+=`<button class="cont" data-m="${last.id}"><span class="g">${last.g}</span><span class="ct"><small>${fresh?"추천 첫 노선":"이어서 하기"}</small><b>${last.t} · ${bagGet(last).lap}바퀴째</b>${lim?'<small>오늘 무료 판을 다 썼어요</small>':""}</span><span class="go">${lim?"PASS":"출발"}</span></button>`}
   h+=`<h2 class="hsec">N5 노선</h2><div class="lanes">${LANE_N5.map(id=>laneCard(M(id),best)).join("")}</div>`;
   h+=`<h2 class="hsec">가나 노선${PAY.enabled&&!isPro()?' <span class="okchip">늘 무료</span>':""}</h2><div class="lanes k3">${LANE_KANA.map(id=>{const m=M(id);return`<button class="lane" data-m="${m.id}"><span class="g">${m.g}</span><b>${m.t}</b><small>${m.n}${m.unit}${best[m.id]!=null?` · 최고 ${best[m.id]}`:""}</small></button>`}).join("")}</div>`;
-  h+=`<h2 class="hsec">실전과 복습</h2><div class="lanes">
+  h+=`<h2 class="hsec">실전<span class="dupe">과 복습</span></h2><div class="lanes">
   <button class="lane" data-x="1"><span class="lt"><span class="g">試</span>${free?'<span class="lchip">체험 2개</span>':""}</span><b>실전 모의고사</b><small>${free?"5회 전 영역은 PASS":"5회분 · 문자·어휘 / 문법·독해 / 청해"}</small></button>
-  <button class="lane" data-d="1"><span class="lt"><span class="g">典</span></span><b>한자 사전</b><small>N5 한자 ${KAN.length}자 · 획순</small></button>
-  <button class="lane" data-n="1"><span class="lt"><span class="g">✓</span>${free?'<span class="lchip">다시 풀기 PASS</span>':""}</span><b>오답 노트</b><small>저장된 오답 ${wrongs().length}개</small></button>
-  <button class="lane" data-f="1"><span class="lt"><span class="g">★</span></span><b>즐겨찾기</b><small>${favs().length}개</small></button></div>`;
+  <button class="lane dupe" data-d="1"><span class="lt"><span class="g">典</span></span><b>한자 사전</b><small>N5 한자 ${KAN.length}자 · 획순</small></button>
+  <button class="lane dupe" data-n="1"><span class="lt"><span class="g">✓</span>${free?'<span class="lchip">다시 풀기 PASS</span>':""}</span><b>오답 노트</b><small>저장된 오답 ${wrongs().length}개</small></button>
+  <button class="lane dupe" data-f="1"><span class="lt"><span class="g">★</span></span><b>즐겨찾기</b><small>${favs().length}개</small></button></div>`;
   $("modes").innerHTML=h;
   show("home");setTrack(0,[]);$("sc").textContent=0;$("st").textContent=0;$("no").textContent="0/10";toggles();
   maybeTutorial();
 }
 let curView="";
-function show(id){const changed=id!==curView;curView=id;for(const s of["home","play","end","dict","notes","favs","exams","examrun"])$(s).classList.toggle("hidden",s!==id);document.body.classList.toggle("xmode",id==="exams"||id==="examrun");document.body.classList.toggle("lmode",["home","dict","notes","favs"].includes(id));for(const v of["home","play","end","dict","notes","favs","exams","examrun"])document.body.classList.toggle("v-"+v,v===id);document.body.classList.toggle("tabs",["home","dict","notes","favs","exams"].includes(id));const tb={home:"home",dict:"dict",notes:"notes",favs:"notes",exams:"exams"}[id];document.querySelectorAll("#tabbar [data-tab]").forEach(b=>{if(b.dataset.tab===tb)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(changed)window.scrollTo(0,0);checkTop()}
+function show(id){const changed=id!==curView;curView=id;for(const s of["home","play","end","dict","notes","favs","exams","examrun"])$(s).classList.toggle("hidden",s!==id);document.body.classList.toggle("xmode",id==="exams"||id==="examrun");document.body.classList.toggle("lmode",["home","dict","notes","favs"].includes(id));for(const v of["home","play","end","dict","notes","favs","exams","examrun"])document.body.classList.toggle("v-"+v,v===id);document.body.classList.toggle("tabs",["home","dict","notes","favs","exams"].includes(id));const tb={home:"home",dict:"dict",notes:"notes",favs:"favs",exams:"exams"}[id];document.querySelectorAll("#tabbar [data-tab]").forEach(b=>{if(b.dataset.tab===tb)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(changed)window.scrollTo(0,0);checkTop()}
 function setTrack(n,res,len=10){
   $("stops").innerHTML=Array.from({length:len+1},(_,i)=>`<i class="${i===0?(res.some(x=>x!=null)?"done":""):res[i-1]===true?"done":res[i-1]===false?"bad":""}"></i>`).join("");
   $("train").style.left=`${n/len*100}%`;
@@ -707,11 +758,19 @@ function renderDict(){
   if(so==="1")dlist.sort((a,b)=>a.k.st-b.k.st||a.i-b.i);
   if(so==="2")dlist.sort((a,b)=>a.k.rad.localeCompare(b.k.rad,"ja")||a.k.st-b.k.st);
   if(dlist.length&&!dlist.some(x=>x.i===dsel))dsel=dlist[0].i;
-  $("dgrid").innerHTML=dlist.map(({k,i})=>`<button class="kt" data-k="${i}" aria-current="${i===dsel}" aria-label="${esc(k.c)} ${esc(k.h)}">${esc(k.c)}<small>${k.st}</small></button>`).join("");
+  $("dpane").appendChild($("dcard"));
+  const mode=dview();$("dict").dataset.view=mode;document.querySelectorAll("#dview [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===mode));
+  if(mode==="list")$("dgrid").innerHTML=dlist.map(({k,i})=>`<div class="kitem"><button class="krow" data-k="${i}" aria-expanded="${i===dsel&&dopen}"><span class="c">${esc(k.c)}</span><span><b>${esc(k.h)}</b><small class="jp">${esc(shortRead(k))}</small></span><small>${k.st}획</small><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="kslot"></div></div>`).join("");
+  else $("dgrid").innerHTML=dlist.map(({k,i})=>`<button class="kt" data-k="${i}" aria-current="${i===dsel}" aria-label="${esc(k.c)} ${esc(k.h)}">${esc(k.c)}<small>${k.st}</small></button>`).join("");
   $("dcount").textContent=dlist.length?`${dlist.length}자 · 칸 오른쪽 아래 숫자는 획수예요.`:fo?"즐겨찾기한 한자가 없어요. 한자 카드의 별을 눌러 추가해 보세요.":"찾는 한자가 없어요. 다른 뜻이나 읽기로 검색해 보세요.";
-  if(!dlist.length){$("dcard").classList.add("hidden");return}$("dcard").classList.remove("hidden");
+  if(!dlist.length){$("dcard").classList.add("hidden");return}
+  if(mode==="list"){const r=$("dgrid").querySelector(`.krow[data-k="${dsel}"]`);if(dopen&&r){r.nextElementSibling.appendChild($("dcard"));$("dcard").classList.remove("hidden");renderCard()}else{$("dpane").appendChild($("dcard"));$("dcard").classList.add("hidden")}return}
+  $("dpane").appendChild($("dcard"));$("dcard").classList.remove("hidden");
   renderCard();
 }
+let dopen=false;
+const dview=()=>OPT.dview==="list"?"list":"split";
+const shortRead=k=>[(k.on||"").split(/[・、,，\s]/)[0],(k.kun||"").split(/[・、,，\s]/)[0]].filter(x=>x&&x!=="—").join(" · ");
 function renderCard(popup){
   const k=KAN[dsel],tgt=popup?$("kpbody"):$("dcard");(popup?$("dcard"):$("kpbody")).innerHTML="";curC=k.c;
   const ex=VOC.filter(v=>v.w.includes(k.c)).slice(0,8);
@@ -724,6 +783,7 @@ function renderCard(popup){
   ${stripHTML(k.c)}</div>
   <p class="dnote">훈독의 괄호 안은 뒤에 붙는 히라가나(오쿠리가나)예요. 예시 단어를 누르면 발음을 들을 수 있어요.</p>
   ${popup?"":`<div class="dnav"><button class="btn ghost" id="dprev" ${pos<=0?"disabled":""}>← 이전 한자</button><button class="btn ghost" id="dnext" ${pos<0||pos>=dlist.length-1?"disabled":""}>다음 한자 →</button></div>`}`;
+  if(!popup)gateKanji($("dcard"),k.c);
   requestAnimationFrame(()=>soShow(0,true));
 }
 function gloss(q,o){
@@ -764,7 +824,7 @@ function soBlock(c,st){return`<div class="so"><h4>획순 (${st}획)</h4>${soSVG(
 function renderExtra(c){
   const d=EXTRA[c];curC=c;$("dcard").innerHTML="";
   const ex=VOC.filter(v=>v.w.includes(c)).slice(0,8);
-  $("kpbody").innerHTML=`<div class="dbig">${esc(c)}</div><div class="dh">${esc(d.h||"")}</div><p class="dnote" style="text-align:center;margin:-8px 0 12px">N5 범위 밖 한자 (참고용)</p>
+  $("kpbody").innerHTML=`<div class="dbig">${esc(c)}</div><div class="dh">${esc(d.h||"")}</div><p class="dnote" style="text-align:center;margin:-8px 0 12px">N5 시험 범위 밖 한자 (참고용)</p>
   <dl class="dl"><dt>음독</dt><dd class="jp">${esc(d.on||"—")}</dd><dt>훈독</dt><dd class="jp">${esc(d.kun||"—")}</dd>${d.rad?`<dt>부수</dt><dd><span class="rad">${esc(d.rad)}</span>${esc(d.radn)}</dd>`:""}<dt>획수</dt><dd>${d.st}획</dd>
   <dt>예시 단어</dt><dd>${ex.length?`<ul class="ex">${ex.map(v=>`<li><button class="exb" data-say="${esc(v.r)}"><b>${esc(v.w)}</b><span class="jp">${esc(v.r)}</span><span>${esc(v.k)}</span></button></li>`).join("")}</ul>`:'<span style="color:var(--mute);font-weight:400">단어장에 이 한자가 들어간 단어가 없어요</span>'}</dd></dl>
   ${soBlock(c,d.st)}
@@ -795,8 +855,13 @@ function soShow(step,animate){
     soTimer.push(setTimeout(()=>p.classList.remove("cur"),t+dur));t+=dur+180});
   soTimer.push(setTimeout(()=>{soStep=N;$("sstep").textContent=`${N} / ${N}`},t));
 }
-function pickK(i,scroll){dsel=i;document.querySelectorAll(".kt").forEach(t=>t.setAttribute("aria-current",+t.dataset.k===i));renderCard();if(scroll&&matchMedia("(max-width:700px)").matches)$("dcard").scrollIntoView({behavior:"smooth",block:"start"})}
-$("dgrid").addEventListener("click",e=>{const t=e.target.closest(".kt");if(t)pickK(+t.dataset.k,true)});
+function pickK(i,scroll){
+  if(dview()==="list"){dsel=i;dopen=true;renderDict();const r=$("dgrid").querySelector(`.krow[data-k="${i}"]`);if(r)r.scrollIntoView({behavior:"smooth",block:"start"});return}
+  dsel=i;document.querySelectorAll(".kt").forEach(t=>t.setAttribute("aria-current",+t.dataset.k===i));renderCard();
+  if(scroll&&matchMedia("(max-width:699px)").matches){const top=$("dict").querySelector(".dwrap").getBoundingClientRect().top;if(top<0)window.scrollBy({top:top-8,behavior:"smooth"})}}
+$("dgrid").addEventListener("click",e=>{const t=e.target.closest(".kt");if(t){pickK(+t.dataset.k,true);return}
+  const r=e.target.closest(".krow");if(r){const i=+r.dataset.k;if(i===dsel&&dopen){dopen=false;soTimer.forEach(clearTimeout);renderDict()}else pickK(i)}});
+$("dview").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;OPT.dview=b.dataset.v;store.set("n5opt",OPT);soTimer.forEach(clearTimeout);renderDict()});
 function cardClick(e){
   const b=e.target.closest(".exb");if(b){speak(b.dataset.say);return}
   if(e.target.closest("#dstar")){undoFn=null;const on=toggleFav("kanji",dsel);e.target.closest("#dstar").setAttribute("aria-pressed",on);toast(on?"즐겨찾기에 넣었어요":"즐겨찾기에서 뺐어요");if(!on&&!$("dict").classList.contains("hidden")&&$("dfav").getAttribute("aria-pressed")==="true")renderDict();return}
@@ -933,7 +998,7 @@ function closeSettings(){$("setsheet").classList.add("hidden")}
 $("hgear").addEventListener("click",openSettings);$("qset").addEventListener("click",openSettings);
 $("setclose").addEventListener("click",closeSettings);$("setsheet").addEventListener("click",e=>{if(e.target===$("setsheet"))closeSettings()});
 $("tutagain").addEventListener("click",()=>{closeSettings();openTutorial(true)});
-$("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const t=b.dataset.tab;if(t==="home")home();else if(t==="exams")openExams();else if(t==="dict")openDict();else openNotes()});
+$("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const t=b.dataset.tab;if(t==="home")home();else if(t==="exams")openExams();else if(t==="dict")openDict();else if(t==="favs")openFavs();else openNotes()});
 function remindAsk(){
   if(!window.N5RemindOn||store.get("n5remask"))return;store.set("n5remask",1);
   $("end").insertAdjacentHTML("beforeend",`<div class="remask" id="remask"><p><b>매일 공부 알림을 받을래요?</b><br><span style="color:var(--mute);font-size:14px">저녁 8시에 한 노선 달리자고 알려 드려요. 시간은 설정에서 바꿀 수 있어요.</span></p><div class="row"><button class="btn" id="remyes">알림 켜기</button><button class="btn ghost" id="remno">괜찮아요</button></div></div>`);
@@ -958,8 +1023,8 @@ function renderTut(){
     b=`${top}<h2>가나를 읽을 수 있나요?</h2><p class="lead">답에 맞춰 첫 노선을 골라 드릴게요. 나중에 언제든 바꿀 수 있어요.</p>${TUT_OPTS.map((o,i)=>`<button class="tchoice" data-t="pick" data-i="${i}" aria-pressed="${i===tutSel}"><b>${o.t}</b><span>${o.s}</span></button>`).join("")}${m?`<div class="trec"><span class="g">${m.g}</span><div><small>추천 첫 노선</small><b>${m.t}</b></div></div>`:""}<div style="flex:1"></div>${dots}<button class="btn" data-t="next"${tutSel<0?" disabled":""}>다음</button>`}
   else{const o=TUT_OPTS[Math.max(0,tutSel)],m=MODES.find(x=>x.id===o.id);
     b=`${top}${PAY.enabled?`<h2>매일 무료로<br>달릴 수 있어요</h2><p class="lead">자정마다 무료 승차권이 충전돼요.</p>
-    <div class="tplan"><div class="r"><b style="font-size:17px">무료</b><span class="okchip">지금 바로</span></div><div class="r"><span>단어·한자·읽기·문법 노선</span><b>하루 ${FREE_ROUNDS}판</b></div><div class="r"><span>가나 노선 3종 · 한자 사전</span><b>늘 무료</b></div><div class="r"><span>모의고사</span><b>체험 2개</b></div></div>
-    <div class="tplan dark"><div class="r"><b style="font-size:17px">전체 이용권</b><span class="passtag">PASS</span></div><div class="r"><span>모든 노선 무제한 · 모의고사 5회 전 영역 · 해설 한글 번역 · 한자 팝업 전체</span></div><div class="r" style="border-top:1px dashed currentColor;padding-top:10px"><span>한 번 결제 · 구독 아님 · 광고 없음</span><b>${priceHTML()}</b></div></div>`
+    <div class="tplan"><div class="r"><b style="font-size:17px">무료</b><span class="okchip">지금 바로</span></div><div class="r"><span>단어·한자·읽기·문법 노선</span><b>하루 ${FREE_ROUNDS}판</b></div><div class="r"><span>가나 노선 · 한자 뜻·읽기</span><b>늘 무료</b></div><div class="r"><span>한자 획순</span><b>하루 ${FREE_SO}자</b></div><div class="r"><span>모의고사</span><b>체험 2개</b></div></div>
+    <div class="tplan dark"><div class="r"><b style="font-size:17px">전체 이용권</b><span class="passtag">PASS</span></div><div class="r"><span>모든 노선 무제한 · 모의고사 5회 전 영역 · 해설 한글 번역 · 한자 획순·예시 단어</span></div><div class="r" style="border-top:1px dashed currentColor;padding-top:10px"><span>한 번 결제 · 구독 아님 · 광고 없음</span><b>${priceHTML()}</b></div></div>`
     :`<h2>틀린 문제는<br>자동으로 모여요</h2><p class="lead">복습은 앱이 챙길게요.</p><div class="tfeat"><span class="g">✓</span><div><b>오답 노트</b><p>틀린 문제가 저장되고, 외운 건 체크해서 빼요.</p></div></div><div class="tfeat"><span class="g">★</span><div><b>즐겨찾기</b><p>문제 카드의 별을 누르면 모아서 다시 풀 수 있어요.</p></div></div>`}
     <div style="flex:1"></div>${dots}<button class="btn" data-t="go">${esc(m.t)} 노선으로 출발</button>${PAY.enabled?`<button class="skip" data-t="pay" style="align-self:center;color:var(--redd);margin-top:6px">이용권 자세히 보기</button>`:""}`}
   $("tut").innerHTML=`<div class="tin">${b}</div>`;
@@ -1046,7 +1111,7 @@ function sectionIntro(){
    <div class="toggles" style="justify-content:center"><button class="tg" id="xonce" aria-pressed="${X.once}">실전처럼 한 번만 듣기</button><button class="tg" id="xsubs" aria-pressed="${!!X.subs}">대본 자막 보기 (연습용)</button></div>
    <p class="xnote" style="margin-top:14px"><b>듣기 속도</b></p>
    <div class="chips" style="justify-content:center;margin:6px 0 0;flex-wrap:nowrap;gap:6px">${RATES.map(r=>`<button class="chip" style="padding-inline:11px;white-space:nowrap" data-rate="${r}" aria-pressed="${OPT.rate===r}">${rateTxt(r)}</button>`).join("")}</div>
-   <p class="xnote">기본 속도는 실제 시험과 비슷하게 맞춘 속도예요. 익숙해지면 1.1x~1.4x로 빠르게 들어 보세요. 소리 높이는 그대로예요.</p>
+   <p class="xnote">기본 속도는 실제 시험과 비슷하게 맞춘 속도예요. 어려우면 0.9x, 익숙해지면 1.1x~1.3x로 들어 보세요. 소리 높이는 그대로예요.</p>
    <p class="xnote" style="margin-top:14px"><b>다른 앱 음악</b> (iPhone)</p>
    <div class="chips" style="justify-content:center;margin:6px 0 0">${MIXOPTS.map(([k,l])=>`<button class="chip" data-mix="${k}" aria-pressed="${OPT.mix===k}">${l}</button>`).join("")}</div>
    <p class="xnote">음악을 튼 채로 '소리 테스트'를 눌러 확인해 보세요. iOS 버전에 따라 '잠시 멈춤'에서 소리가 안 나면 다른 방식을 고르세요.</p>
@@ -1110,7 +1175,7 @@ const xAudio=new Audio();xAudio.preload="auto";
 const MIXOPTS=[["solo","음악 잠시 멈춤 → 끝나면 다시 재생"],["ambient","음악과 같이 듣기"],["auto","기본 (음악이 멈춤)"]];
 function applyMix(){try{if(navigator.audioSession)navigator.audioSession.type=OPT.mix==="solo"?"transient-solo":OPT.mix==="ambient"?"ambient":"auto"}catch(e){}}
 if(!OPT.mix)OPT.mix="solo";applyMix();
-const BASE_RATE=0.7,RATES=[0.7,0.77,0.84,0.91,0.98];if(!RATES.includes(OPT.rate))OPT.rate=BASE_RATE;
+const BASE_RATE=0.8,RATES=[0.72,0.8,0.88,0.96,1.04];if(!RATES.includes(OPT.rate))OPT.rate=BASE_RATE;
 const rateTxt=r=>r===BASE_RATE?"기본 속도":Math.round(r/BASE_RATE*10)/10+"x";
 function applyRate(){try{xAudio.defaultPlaybackRate=OPT.rate;xAudio.playbackRate=OPT.rate;xAudio.preservesPitch=true;xAudio.webkitPreservesPitch=true}catch(e){}}
 function setRate(r){OPT.rate=r;store.set("n5opt",OPT);applyRate();document.querySelectorAll("[data-rate]").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.rate===r));const x=$("xrate");if(x)x.textContent="속도 "+(r===BASE_RATE?"기본":rateTxt(r))}
